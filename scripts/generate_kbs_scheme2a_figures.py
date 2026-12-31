@@ -608,15 +608,71 @@ def build_fig4_regret_and_blind(runs: list[dict], manifest: dict, blind_report: 
     ax_c2 = fig.add_subplot(gs_bot[0, 1])
 
     # Left subpanel (c1): Held-Out TEST Macro Accuracy (%) with 3-seed SD error bars & delta badge
+    # Dynamically derived from locked_selection_manifest.json & SCHEME2A_BLIND_HOLDOUT_TEST_REPORT.json
     xb = np.arange(2)
     bw_c = 0.24
-    # Exact values from Table 8 & Table 9
-    fedper_mac = [64.45, 76.60]
-    fedper_sd = [0.61, 0.50]
-    alg1_mac = [65.53, 76.68]
-    alg1_sd = [0.12, 0.65]
-    pbn_static_mac = [65.53, 76.02]
-    pbn_static_sd = [0.12, 1.26]
+    ds_keys = ["nicopp", "terraincognita"]
+    arm_short = {
+        "B_private_bn": "PBN",
+        "C_mpcr": "PBN+MP",
+        "D_fedper": "FedPer",
+        "E_fedper_mpcr": "FedPer+MP",
+        "F_ccs_uniform": "CCS-U",
+        "G_ccs_classwise": "CCS-C",
+        "H_fedprox_bn": "PBN+Prox",
+    }
+    fedper_mac, fedper_sd = [], []
+    alg1_mac, alg1_sd = [], []
+    pbn_static_mac, pbn_static_sd = [], []
+    fixed_reg, alg1_reg, orac_reg = [], [], []
+    picked_short, mac_badges, reg_badges = [], [], []
+
+    for ds in ds_keys:
+        m_sel = manifest["blind_holdout_datasets"][ds]["algorithm1_selection"]
+        b_ds = blind_report["datasets"][ds]
+        pool_arms = sorted(m_sel["candidate_summaries"])
+        anchor_arm = m_sel["anchor_arm"]
+        chosen_arm = m_sel["selected_by_rule"]["algorithm1_minimax_regret_ours"]
+        picked_short.append(arm_short[chosen_arm])
+
+        sites = sorted(m_sel["candidate_summaries"][pool_arms[0]]["per_silo_acc"])
+        scores = 100.0 * np.array([
+            [[b_ds["per_arm_seed_test_results"][a][str(s)]["per_domain_accuracy"][k] for k in sites] for s in (45, 46, 47)]
+            for a in pool_arms
+        ])
+        seed_macros = scores.mean(axis=2)
+        arm_means = seed_macros.mean(axis=1)
+        arm_sds = seed_macros.std(axis=1, ddof=1)
+        site_means = scores.mean(axis=1)
+        arm_regs = (site_means.max(axis=0) - site_means).max(axis=1)
+
+        idx_anc = pool_arms.index(anchor_arm)
+        idx_alg = pool_arms.index(chosen_arm)
+        idx_pbn = pool_arms.index("B_private_bn")
+
+        fedper_mac.append(float(arm_means[idx_anc]))
+        fedper_sd.append(float(arm_sds[idx_anc]))
+        alg1_mac.append(float(arm_means[idx_alg]))
+        alg1_sd.append(float(arm_sds[idx_alg]))
+        pbn_static_mac.append(float(arm_means[idx_pbn]))
+        pbn_static_sd.append(float(arm_sds[idx_pbn]))
+
+        fixed_reg.append(float(arm_regs[idx_anc]))
+        alg1_reg.append(float(arm_regs[idx_alg]))
+        orac_reg.append(float(arm_regs.min()))
+
+        ci_m = b_ds["paired_bootstrap_ci"]["alg1_minus_fixed_d_macro_pp"]
+        ci_r = b_ds["paired_bootstrap_ci"]["fixed_d_minus_alg1_max_regret_reduction_pp"]
+        dm = float(arm_means[idx_alg] - arm_means[idx_anc])
+        dr = float(arm_regs[idx_anc] - arm_regs[idx_alg])
+        if ci_m["ci95_lo_pp"] > 0:
+            mac_badges.append((f"Beats FedPer ${dm:+.2f}$ pp\nCI $[{ci_m['ci95_lo_pp']:+.2f},{ci_m['ci95_hi_pp']:+.2f}]$", True))
+        else:
+            mac_badges.append((f"${dm:+.2f}$ pp vs. FedPer\nCI $[{ci_m['ci95_lo_pp']:+.2f},{ci_m['ci95_hi_pp']:+.2f}]$", False))
+        if ci_r["ci95_lo_pp"] > 0:
+            reg_badges.append((f"Cuts loss ${arm_regs[idx_anc]:.2f} \\rightarrow {arm_regs[idx_alg]:.2f}$ pp\nCI $[{ci_r['ci95_lo_pp']:+.2f},{ci_r['ci95_hi_pp']:+.2f}]$", True))
+        else:
+            reg_badges.append((f"Inconclusive ($\\Delta R^*={dr:+.2f}$ pp)\nCI $[{ci_r['ci95_lo_pp']:+.2f},{ci_r['ci95_hi_pp']:+.2f}]$", False))
 
     ax_c1.bar(xb - bw_c, fedper_mac, width=bw_c, yerr=fedper_sd, capsize=2.0, color=OI_GRAY, edgecolor=OI_DARK, linewidth=0.45,
               alpha=0.86, label="Fixed-FedPer", error_kw={"lw": 0.75})
@@ -625,12 +681,15 @@ def build_fig4_regret_and_blind(runs: list[dict], manifest: dict, blind_report: 
     ax_c1.bar(xb + bw_c, alg1_mac, width=bw_c, yerr=alg1_sd, capsize=2.0, color=OI_GREEN, edgecolor=OI_DARK, linewidth=0.45,
               alpha=0.90, label="Alg. 1 (CPARS)", error_kw={"lw": 0.75})
 
-    ax_c1.text(0.0, 67.45, "Beats FedPer $+1.08$ pp\nCI $[+0.67,+1.49]$", ha="center", va="center", fontsize=6.1,
-               color=OI_GREEN, fontweight="bold", bbox={"boxstyle": "round,pad=0.14", "fc": "#ECFDF5", "ec": OI_GREEN, "lw": 0.55})
-    ax_c1.text(1.0, 79.25, "$+0.08$ pp vs. FedPer\nCI $[-0.67,+0.82]$", ha="center", va="center", fontsize=6.1,
-               color=OI_DARK, bbox={"boxstyle": "round,pad=0.14", "fc": "#F8FAFC", "ec": OI_GRAY, "lw": 0.55})
+    for idx_b, (yv, (txt, is_sig)) in enumerate(zip([67.45, 79.25], mac_badges)):
+        ax_c1.text(
+            float(idx_b), yv, txt, ha="center", va="center", fontsize=6.1,
+            color=OI_GREEN if is_sig else OI_DARK,
+            fontweight="bold" if is_sig else "normal",
+            bbox={"boxstyle": "round,pad=0.14", "fc": "#ECFDF5" if is_sig else "#F8FAFC", "ec": OI_GREEN if is_sig else OI_GRAY, "lw": 0.55},
+        )
     ax_c1.set_xticks(xb)
-    ax_c1.set_xticklabels(["NICO++\n(Picked: PBN)", "Terra Inc.\n(Picked: FedPer+MP)"], fontsize=7.1)
+    ax_c1.set_xticklabels([f"NICO++\n(Picked: {picked_short[0]})", f"Terra Inc.\n(Picked: {picked_short[1]})"], fontsize=7.1)
     ax_c1.set_ylim(60.0, 82.9)
     ax_c1.set_ylabel("Held-Out TEST Macro Acc (%, $\\uparrow$)")
     ax_c1.set_title("(c-i) Held-Out TEST Accuracy", fontweight="bold", fontsize=8.8)
@@ -638,9 +697,6 @@ def build_fig4_regret_and_blind(runs: list[dict], manifest: dict, blind_report: 
     ax_c1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=6.3)
 
     # Right subpanel (c2): Held-Out TEST Max Regret (pp, down)
-    fixed_reg = [2.44, 1.37]
-    alg1_reg = [0.64, 1.77]
-    orac_reg = [0.64, 1.35]
     b1 = ax_c2.bar(xb - bw_c, fixed_reg, width=bw_c, color=OI_GRAY, edgecolor=OI_DARK, linewidth=0.45, alpha=0.86, label="Fixed-FedPer")
     b2 = ax_c2.bar(xb, alg1_reg, width=bw_c, color=OI_GREEN, edgecolor=OI_DARK, linewidth=0.45, alpha=0.90, label="Alg. 1 (3 rules)")
     b3 = ax_c2.bar(xb + bw_c, orac_reg, width=bw_c, color=OI_PINK, edgecolor=OI_DARK, linewidth=0.45, alpha=0.84, label="Pool Oracle")
@@ -649,10 +705,13 @@ def build_fig4_regret_and_blind(runs: list[dict], manifest: dict, blind_report: 
             hv = bi.get_height()
             ax_c2.text(bi.get_x() + bi.get_width() / 2.0, hv + 0.06, f"{hv:.2f}", ha="center", va="bottom", fontsize=6.3, color=OI_DARK)
 
-    ax_c2.text(0.0, 3.30, "Cuts loss $2.44 \\rightarrow 0.64$ pp\nCI $[+0.34,+2.37]$", ha="center", va="center", fontsize=5.95,
-               color=OI_GREEN, fontweight="bold", bbox={"boxstyle": "round,pad=0.14", "fc": "#ECFDF5", "ec": OI_GREEN, "lw": 0.55})
-    ax_c2.text(1.0, 3.30, "Inconclusive ($\\Delta R^*=-0.41$ pp)\nCI $[-2.37,+1.31]$", ha="center", va="center", fontsize=5.95,
-               color=OI_DARK, bbox={"boxstyle": "round,pad=0.14", "fc": "#F8FAFC", "ec": OI_GRAY, "lw": 0.55})
+    for idx_b, (txt, is_sig) in enumerate(reg_badges):
+        ax_c2.text(
+            float(idx_b), 3.30, txt, ha="center", va="center", fontsize=5.95,
+            color=OI_GREEN if is_sig else OI_DARK,
+            fontweight="bold" if is_sig else "normal",
+            bbox={"boxstyle": "round,pad=0.14", "fc": "#ECFDF5" if is_sig else "#F8FAFC", "ec": OI_GREEN if is_sig else OI_GRAY, "lw": 0.55},
+        )
     ax_c2.set_xticks(xb)
     ax_c2.set_xticklabels(["NICO++\n(TEST)", "Terra Inc.\n(TEST)"], fontsize=7.3)
     ax_c2.set_ylim(0.0, 4.38)

@@ -1,11 +1,14 @@
-"""Download, verify, and build leak-free multi-domain FL manifests for:
+"""Download, verify, and build deterministic multi-domain FL manifests for:
 1. `domainnet10` (6 visual domains x 10 classes, official VisDA splits + 85/15 stratified train/val)
 2. `fedisic2019` (6 international clinical centers x 8 skin cancer classes, official FLamby test split + 85/15 train/val)
-3. `camelyon17` (5 Dutch hospitals x 2 pathology classes, strict patient/node-disjoint 6/2/2 slide split, 15,000 patches)
+3. `camelyon17` (5 Dutch hospitals x 2 pathology classes, slide-disjoint 6/2/2 lymph-node split, 15,000 patches)
 
-Raw archives are stored on `/media/cherry/HGST_10TB/forth_sci_datasets_raw` (6.9 TB free);
-Active extracted images are stored on SSD `/media/cherry/GEIL_EXT4/forth_sci_datasets` (45 GB free);
-Root `/` (36 GB free) and running GPU processes are completely untouched.
+Note on Provenance Metadata:
+When initially generated prior to the unpublished seeds {42, 43, 44} pilot screen, the audit summaries recorded
+`blind_confirmatory_benchmark=True` and `test_split_previously_accessed=False`. After pilot screening accessed Tier-1
+test splits, the CPARS study (seeds {45, 46, 47}) demoted all five Tier-1 datasets to development-only
+(`DEV_5_DATASETS`, hard-disabling test loading via `test_access_allowed=False`) and reserved untouched `nicopp`
+and `terraincognita` as the sole held-out confirmation benchmarks.
 """
 from __future__ import annotations
 
@@ -30,9 +33,9 @@ from PIL import Image
 
 
 SPLIT_SEED = 2026
-RAW_ROOT = Path("/media/cherry/HGST_10TB/forth_sci_datasets_raw")
-SSD_DATA_ROOT = Path("/media/cherry/GEIL_EXT4/forth_sci_datasets")
 HERE = Path(__file__).resolve().parent
+RAW_ROOT = Path(os.environ.get("FORTH_SCI_RAW_ARCHIVE_ROOT", str(HERE.parent / "data/datasets_raw")))
+SSD_DATA_ROOT = Path(os.environ.get("FORTH_SCI_TIER1_DATA_ROOT", str(HERE.parent / "data/tier1_datasets")))
 MANIFEST_DIR = HERE / "data/manifests"
 ASSIGN_DIR = HERE / "data/assignments"
 STATUS_PATH = HERE / "prep_status.json"

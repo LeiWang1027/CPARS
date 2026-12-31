@@ -17,6 +17,9 @@ from typing import Any
 import torch
 from torch import nn
 
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from dcrcng.data.dataset import read_jsonl
 from dcrcng.data.loaders import build_train_val_loaders
 from dcrcng.federated.aggregation import mean_pairwise_delta_cosine, state_delta_norm
@@ -53,7 +56,7 @@ else:
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-SSD_DATA_ROOT = Path("/media/cherry/GEIL_EXT4/forth_sci_datasets")
+SSD_DATA_ROOT = Path(os.environ.get("FORTH_SCI_TIER1_DATA_ROOT", str(ROOT / "data/tier1_datasets")))
 
 BENCHMARK_SPECS: dict[str, dict[str, Any]] = {
     "camelyon17": {

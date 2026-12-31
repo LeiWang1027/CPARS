@@ -1,6 +1,6 @@
 # CPARS: Controlled Personalization Auditing and Pre-Specified Regret-Aware Model Selection for Lightweight Cross-Silo Federated Learning
 
-Official replication package, cryptographic pre-test lock manifests, 213-run primary JSON ledgers, 15-run Tier-1 diagnostic control ledgers, and training/evaluation scripts for:
+Official self-contained replication package, cryptographic pre-test lock manifests, 213-run primary JSON ledgers, 15-run Tier-1 diagnostic control ledgers, and training/evaluation scripts for:
 
 > **Controlled Personalization Auditing and Pre-Specified Regret-Aware Model Selection for Lightweight Cross-Silo Federated Learning**
 
@@ -20,38 +20,40 @@ CPARS/
 │   ├── locked_selection_manifest.json.sha256                # SHA-256 lock digest recorded prior to single TEST evaluation
 │   ├── SCHEME2A_BLIND_HOLDOUT_TEST_REPORT.json              # Participating-site held-out TEST report (NICO++ & Terra Incognita)
 │   ├── tier1_bn_and_ft_controls_report.json                 # 15 Tier-1 dev-only controls (SBN+LocalStat, PBN+FT-Head, PBN+FT-Full)
-│   └── cam17_patient_overlap_and_clean_val_sensitivity.json # Cam17 50-slide/43-patient overlap table & 1,695-patch clean VAL check
+│   └── cam17_patient_overlap_and_clean_val_sensitivity.json # Cam17 50-slide/43-patient overlap table & 1,695-patch (5-patient) check
+├── DCR-CNG/
+│   ├── configs/fair_controls/                               # Frozen seed-42 anchor configs + .sha256 sidecars (OC10 & PACS)
+│   └── data/{manifests,assignments}/                        # Deterministic split & client-assignment JSONLs (OC10 & PACS)
+├── figures_scheme2a/
+│   └── Fig1_Diagnostic_Governance_Framework.tex             # Native TikZ vector source for Figure 1
 ├── replication_code/
-│   ├── REPLICATION_README.md                                # Detailed module and environment-variable guide
-│   ├── kbs_scheme2a_protocol.py                             # Two-tier split governance, Algorithm 1, SHA-256 manifest lock
-│   ├── run_kbs_scheme2a.py                                  # End-to-end Tier-1 / Tier-2 federated runner
-│   ├── run_tier1_bn_and_ft_controls.py                      # One-pass cumulative BN recalibration & matched post-PBN fine-tuning
-│   ├── models_exp.py                                        # Fixed 4-stage sub-1M control backbone (953,170 params at C=10)
-│   ├── train_exp.py                                         # Stateless per-round sample-weighted FedAvg training loop
-│   ├── fedarc.py                                            # Mean-Preserving Contrast Perturbation (MPCR) probe
-│   ├── fedccs.py                                            # Centered Classifier Shrinkage (CCS-U / CCS-C) & Lemma 1 check
-│   ├── feds3a.py                                            # Stage-4 Shared-Specific Spatial Adaptation (S3A) probe
-│   ├── feds3a_dv.py                                         # Dual-view remove-and-retrain probes (S3A-DV / S3A-DV-H, RQ3)
-│   ├── run_feds3a_bakeoff.py                                # Controlled 11-arm factorial runner
+│   ├── REPLICATION_README.md                                # Four-stage execution workflow & provenance notes
+│   ├── dcrcng/                                              # Self-contained 4-stage sub-1M control backbone & FL utilities
+│   ├── kbs_scheme2a_protocol.py                             # Two-tier split governance, 11-arm builder, Algorithm 1
+│   ├── run_kbs_scheme2a.py                                  # Stage 1: Tier-1 (11 arms) & Tier-2 (8 arms) federated training
+│   ├── run_tier1_bn_and_ft_controls.py                      # Stage 1b: Tier-1 one-pass cumulative BN recalibration & post-PBN FT
+│   ├── eval_kbs_scheme2a_offline_and_test.py                # Stage 2 & 3: SHA-256 manifest locker & one-time TEST + 2,000-draw bootstrap
+│   ├── models_exp.py, train_exp.py, kbs_suite_models.py, run_kbs_suite.py
+│   ├── fedarc.py, fedmca.py, fedccs.py, feds3a.py, feds3a_dv.py, fedted2_v2.py, run_feds3a_bakeoff.py
 │   ├── prepare_three_benchmarks.py                          # Deterministic Tier-1 manifest generator (Cam17, ISIC19, DN10)
 │   ├── prepare_scheme2a_holdouts.py                         # Deterministic Tier-2 70/5/5/20 manifest generator (NICO++, Terra)
+│   ├── data/holdout_meta/                                   # Official NICO_DG lists & Terra Incognita seq_id burst index
 │   └── split_audits/                                        # Cryptographic split-fingerprint summaries (*.jsonl.audit.json)
 └── scripts/
     ├── verify_cpars_ledgers.py                              # Zero-GPU checksum & statistical ledger verification (Python 3 + NumPy)
-    └── generate_kbs_scheme2a_figures.py                     # Deterministic vector figure generator (Figs. 2-4)
+    ├── smoke_test_training_pipeline.py                      # Isolated CLI + config + 11-arm + 1-round synthetic FL smoke test
+    └── generate_kbs_scheme2a_figures.py                     # Dynamic JSON-driven vector figure generator (Figs. 1-4)
 ```
 
 ---
 
-## 2. Quick Verification (Zero GPU / Zero Dataset Download Required)
+## 2. Quick Verification (Zero Dataset Download Required)
 
-Using only **Python 3.9+** and **NumPy**, you can verify the SHA-256 integrity of all frozen ledgers, cross-check all 213 primary runs + 15 diagnostic control records + 48 locked Tier-2 checkpoints, and reproduce the meta-analytic DerSimonian-Laird (`DL`) and Hartung-Knapp (`HK`) intervals:
+### A. Frozen Ledger Checksums & Meta-Analytic Verification (Python 3.9+ & NumPy Only)
 
 ```bash
 python scripts/verify_cpars_ledgers.py
 ```
-
-Expected SHA-256 digests:
 
 | Artifact File | SHA-256 Digest |
 | :--- | :--- |
@@ -60,9 +62,20 @@ Expected SHA-256 digests:
 | `SCHEME2A_BLIND_HOLDOUT_TEST_REPORT.json` | `f76dbe6b0ba7a4367a40f35d7df77e13b73f43d794074a798c085a49cef8002a` |
 | `tier1_bn_and_ft_controls_report.json` | `cf4ac95a93bcee86703b80c933ded9914787a48f7466ee48e7bc69a0f8dbb3f8` |
 
+### B. Isolated Training, Control, and CLI Pipeline Smoke Test (PyTorch CPU/GPU, ~15 s)
+
+Verifies all CLI entry points (`--help`), cryptographic config/sidecar loading, exact Table 3 parameter counts across all 11 arms, a 2-silo synthetic FedAvg round, RQ3 post-hoc head zeroing, one-pass cumulative BN recalibration (`SBN+LocalStat`), and Algorithm 1 selection:
+
+```bash
+pip install -r requirements.txt
+python scripts/smoke_test_training_pipeline.py
+```
+
 ---
 
-## 3. Reproducing Vector Figures
+## 3. Reproducing Vector Figures Dynamically From Frozen Ledgers
+
+All panels of Figures 2–4 (including Figure 4c accuracy, SD, regret, and bootstrap CI badges) are computed dynamically from the frozen JSON files (and Figure 1 compiles from `figures_scheme2a/Fig1_Diagnostic_Governance_Framework.tex` if `pdflatex` is on `PATH`):
 
 ```bash
 python scripts/generate_kbs_scheme2a_figures.py \
@@ -74,23 +87,27 @@ python scripts/generate_kbs_scheme2a_figures.py \
 
 ---
 
-## 4. Portable Dataset Root Configuration for Full Training Reproduction
+## 4. Four-Stage Full Training & Evaluation Workflow and Verification Scope
 
-All training and evaluation scripts resolve dataset paths via environment variables (no hardcoded local paths):
+All runners resolve dataset locations through portable environment variables:
 
 ```bash
-pip install -r requirements.txt
-
 export CUBLAS_WORKSPACE_CONFIG=:4096:8
 export FORTH_SCI_TIER1_DATA_ROOT=/path/to/tier1_datasets
 export FORTH_SCI_TIER2_DATA_ROOT=/path/to/tier2_datasets
 export FORTH_SCI_NICOPP_DATA_ROOT=/path/to/NICOpp
 ```
 
-- **Tier-1 development benchmarks (`TEST` loading disabled in code via `test_access_allowed=False`)**: `Office-Caltech10`, `PACS`, `Camelyon17-WILDS` (`6/2/2` whole-slide-disjoint split), `Fed-ISIC2019` (FLamby 6-center split), and `DomainNet-10` (FedBN 10-class VisDA subset).
-- **Tier-2 held-out external confirmation benchmarks (`70/5/5/20` per participating site: `train` / `val_rnd` / `val_sel` / `test`)**: `NICO++` (`6` domains, `60` classes, `17,775` official test images) and `Terra Incognita` (`4` camera locations, `10` classes, `seq_id` burst-grouped `4,960` test entries).
-
-See [`replication_code/REPLICATION_README.md`](replication_code/REPLICATION_README.md) for detailed runner options.
+1. **Stage 1 — Federated Training & Tier-1 Diagnostic Controls (`test_access_allowed=False`)**:
+   - `python replication_code/run_kbs_scheme2a.py --help` trains the 11 Tier-1 development arms (`OC10, PACS, Cam17, ISIC19, DN10`, `TEST` loading disabled) and 8 Tier-2 `1.0x` arms (`NICO++, Terra Incognita`, evaluating `val_rnd` per round and disjoint `val_sel` once at the locked best round).
+   - `python replication_code/run_tier1_bn_and_ft_controls.py --help` runs Tier-1 development-only one-pass cumulative BN recalibration (`SBN+LocalStat`) and matched post-`PBN` fine-tuning (`PBN+FT-Head`, `PBN+FT-Full`).
+2. **Stage 2 — Pre-Test SHA-256 Selection Lock**:
+   - `python replication_code/eval_kbs_scheme2a_offline_and_test.py --mode lock-selection ...` verifies checkpoint hashes on disk and writes `locked_selection_manifest.json` + `.sha256` before any `TEST` loader is constructed.
+3. **Stage 3 — Single Held-Out Tier-2 Test & 2,000-Draw Paired Bootstrap**:
+   - `python replication_code/eval_kbs_scheme2a_offline_and_test.py --mode unseal-blind-test --confirm-one-time-blind-test ...` registers an exclusive `.test-consumed.json` token per locked Tier-2 checkpoint, evaluates `NICO++` and `Terra Incognita` held-out test splits once, and executes `_compute_paired_block_bootstrap` (`2,000` domain-stratified or `seq_id` burst-cluster draws, `boot_seed=20261226`).
+4. **Scope of Archived Files & Provenance Note**:
+   - Raw `.pt` model checkpoints and per-image test prediction vectors are omitted from this Git archive for storage size; consequently, the archived JSON reports verify all point estimates, per-site/per-seed test accuracies, and reported bootstrap intervals directly, whereas re-drawing image/burst bootstrap samples from scratch requires checkpoints produced in Stages 1–3.
+   - **Legacy Split-Audit Metadata Note**: `replication_code/split_audits/{camelyon17,fedisic2019,domainnet10}.jsonl.audit.json` preserve immutable split-creation metadata from initial dataset preparation (prior to the unpublished seeds `{42, 43, 44}` pilot screen), when those splits still carried `"blind_confirmatory_benchmark": true` and `"test_split_previously_accessed": false`. Following pilot access to Tier-1 test splits (disclosed in Section 2.3 and Supplementary Table S1), CPARS (`seeds {45, 46, 47}`) demoted all five Tier-1 benchmarks to `DEV_5_DATASETS` (`test_access_allowed=False` enforced in `kbs_scheme2a_protocol.py` and `run_kbs_scheme2a.py`) and introduced untouched `NICO++` and `Terra Incognita` as the sole Tier-2 held-out confirmation benchmarks.
 
 ---
 

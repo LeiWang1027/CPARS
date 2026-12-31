@@ -1,0 +1,136 @@
+{
+  "protocol_version": "CNGNET_DCR_V10_PACS_B128",
+  "dataset": "pacs",
+  "dataset_version": "local",
+  "scenario": "domain4",
+  "data_root": "/home/cherry/下载/科研/Dataset",
+  "dataset_dir": "/home/cherry/下载/科研/Dataset/PACS",
+  "domain_mapping": {
+    "art_painting": "art_painting",
+    "cartoon": "cartoon",
+    "photo": "photo",
+    "sketch": "sketch"
+  },
+  "content_manifest": "data/manifests/pacs.jsonl",
+  "assignment_manifest": "data/assignments/pacs_domain4.jsonl",
+  "content_manifest_hash": "6684e82e6c623d81e1ed9d0f36b05f5d4297f0a5834ff0080fe4d78e20d7a96f",
+  "assignment_manifest_hash": "933d6eaafa70df4fab92b914f7a8081c6e3b2535def19014bd7f272a121ae2fd",
+  "proposal_hash": "0d03b0fcbac3f2d2807ac47107ede1712b6b976c534b6652f7e7c667e3f745dd",
+  "identity_policy": {
+    "source_hash_algorithm": "DCR_SOURCE_TREE_SHA256_V1",
+    "config_hash_algorithm": "SHA256_RAW_FILE",
+    "proposal_path": "docs/DCR_CNG_FAIR_CONTROLS_PROTOCOL.md"
+  },
+  "model": {
+    "name": "fedavg_base_stage3",
+    "num_classes": 7,
+    "widths": [
+      24,
+      48,
+      96,
+      192
+    ],
+    "depths": [
+      2,
+      2,
+      6,
+      2
+    ],
+    "expansion": 2.5,
+    "use_lean_shsa": true,
+    "use_se": true,
+    "drop_path_rate": 0.15,
+    "gamma_lite_init": 0.01,
+    "max_gn_groups": 8,
+    "gamma_attention_init": 0.00001
+  },
+  "algorithm": "fedavg",
+  "sample_weighted": true,
+  "global_rounds": 100,
+  "local_epochs": 5,
+  "batch_size": 128,
+  "optimizer": {
+    "name": "adam",
+    "lr": 0.001322772580129918,
+    "beta1": 0.85,
+    "beta2": 0.995,
+    "eps": 1E-8,
+    "amsgrad": false,
+    "weight_decay": 1.0866632625723957E-7
+  },
+  "scheduler": {
+    "name": "cosine",
+    "min_lr_ratio": 0.001
+  },
+  "regularization": {
+    "label_smoothing": 0.2,
+    "grad_clip_norm": 5
+  },
+  "augmentation": {
+    "crop_scale_min": 0.6,
+    "horizontal_flip_p": 0,
+    "color_jitter": 0.3,
+    "random_erasing_p": 0
+  },
+  "initialization": "random_from_scratch",
+  "weight_source": "none",
+  "selection": {
+    "split": "val",
+    "metric": "macro_domain_accuracy",
+    "tie_break": [
+      "worst_domain_accuracy_desc",
+      "loss_asc",
+      "round_asc"
+    ],
+    "equality_tolerance": 1E-12
+  },
+  "image_size": 224,
+  "num_workers": 8,
+  "deterministic": true,
+  "num_clients": 4,
+  "client_fraction": 1,
+  "split_seed": 2026,
+  "assignment_seed": 2026,
+  "runtime": {
+    "device": "cuda:0",
+    "required_gpu": "NVIDIA GeForce RTX 5080",
+    "precision": "fp32",
+    "amp": false,
+    "allow_tf32": false,
+    "torch_compile": false,
+    "deterministic": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "deterministic_algorithms": true,
+    "float32_matmul_precision": "highest",
+    "distributed": false,
+    "data_parallel": false,
+    "gradient_accumulation": false,
+    "microbatching": false,
+    "physical_batch_size": 128
+  },
+  "style": {
+    "fourier_low_frequency_fraction": 0.1
+  },
+  "training_seed": 42,
+  "allowed_seeds": [
+    42,
+    43,
+    44
+  ],
+  "v10_policy": {
+    "frozen": true,
+    "version": 10,
+    "status": "FORMAL_READY_CODE_ONLY",
+    "final_test_authorized": false,
+    "test_split_previously_accessed": true,
+    "confirmatory_eligible": false,
+    "evidence_status": "test_informed_retrospective",
+    "pretrained": false,
+    "weight_source": "none",
+    "all_clients_every_round": true,
+    "serial_clients": true,
+    "optimizer_state_scope": "client_round_only",
+    "test_loader_allowed": false
+  }
+}

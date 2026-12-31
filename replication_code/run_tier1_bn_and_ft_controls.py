@@ -4,7 +4,7 @@ Addresses pre-submission external review recommendations strictly on the 5 Tier-
 (`officecaltech10`, `pacs`, `camelyon17`, `fedisic2019`, `domainnet10` x seeds `{45, 46, 47}`, `test_access_allowed = False`):
   1. `SBN_LocalStat` (Training-only local BN running-statistics recalibration of locked `A_shared_bn` checkpoints):
      - Keeps all shared weights and shared BN affine `(gamma, beta)` 100% frozen.
-     - Recomputes exact population running statistics (`momentum = None`) on each silo's `train` split ONLY
+     - Computes one-pass cumulative local BN running statistics (`momentum = None`) on each silo's `train` split ONLY
        (zero gradient steps, zero `VAL` or `TEST` access during calibration), then evaluates once on `VAL`.
      - Cleanly separates statistical moment recalibration from in-training local BN + private affine adaptation (`PBN`).
   2. `PBN_FT_Head` & `PBN_FT_Full` (Matched 1-round = 5-local-epoch post-`PBN` local fine-tuning from locked `B_private_bn`):
@@ -22,6 +22,7 @@ import json
 import math
 from pathlib import Path
 import statistics
+import sys
 import time
 from typing import Any
 
@@ -29,6 +30,9 @@ import numpy as np
 import torch
 from torch import Tensor, nn
 from torch.utils.data import DataLoader
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from dcrcng.data.dataset import ManifestDataset, read_jsonl
 from dcrcng.data.transforms import evaluation_transform

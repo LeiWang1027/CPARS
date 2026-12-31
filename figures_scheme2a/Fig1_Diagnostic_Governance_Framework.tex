@@ -1,0 +1,375 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% Okabe-Ito & Clean Academic Daylight Palette
+\definecolor{navyHdr}{HTML}{1E293B}
+\definecolor{panelBg}{HTML}{F8FAFC}
+\definecolor{panelBorder}{HTML}{CBD5E1}
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiBlueLight}{HTML}{E0F2FE}
+\definecolor{oiBluePale}{HTML}{F0F9FF}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiGreenLight}{HTML}{D1FAE5}
+\definecolor{oiGreenPale}{HTML}{ECFDF5}
+\definecolor{oiVerm}{HTML}{D55E00}
+\definecolor{oiVermLight}{HTML}{FFEDD5}
+\definecolor{oiRedPale}{HTML}{FEF2F2}
+\definecolor{oiOrange}{HTML}{E69F00}
+\definecolor{oiAmberPale}{HTML}{FEF3C7}
+\definecolor{oiPurple}{HTML}{7E22CE}
+\definecolor{oiPurpleLight}{HTML}{F3E8FF}
+\definecolor{oiPurpleBorder}{HTML}{A855F7}
+\definecolor{slateDark}{HTML}{0F172A}
+\definecolor{slateMid}{HTML}{475569}
+\definecolor{slateLight}{HTML}{E2E8F0}
+
+% Scalable vector Times fonts (23.2 cm standalone -> 18.2 cm textwidth = 0.78x -> 6.0-8.2pt on paper!)
+\newcommand{\fHdr}{\fontsize{9.8}{11.2}\selectfont\bfseries}
+\newcommand{\fSec}{\fontsize{8.6}{10.0}\selectfont\bfseries}
+\newcommand{\fBody}{\fontsize{7.6}{9.0}\selectfont}
+\newcommand{\fBold}{\fontsize{7.6}{9.0}\selectfont\bfseries}
+\newcommand{\fSmall}{\fontsize{7.0}{8.3}\selectfont}
+\newcommand{\fSmallB}{\fontsize{7.0}{8.3}\selectfont\bfseries}
+\newcommand{\fTiny}{\fontsize{6.3}{7.4}\selectfont}
+\newcommand{\fTinyB}{\fontsize{6.3}{7.4}\selectfont\bfseries}
+
+% 3D isometric feature-map tensor cuboid
+\newcommand{\tensorblock}[7]{%
+  \filldraw[fill=#6, draw=#7, line width=0.65pt]
+    (#1-#3/2, #2-#4/2) rectangle (#1+#3/2, #2+#4/2);
+  \filldraw[fill=#6!60!white, draw=#7, line width=0.55pt]
+    (#1-#3/2, #2+#4/2) -- ++(#5, #5*0.70) -- ++(#3, 0) -- (#1+#3/2, #2+#4/2) -- cycle;
+  \filldraw[fill=#6!82!black, draw=#7, line width=0.55pt]
+    (#1+#3/2, #2-#4/2) -- ++(#5, #5*0.70) -- ++(0, #4) -- (#1+#3/2, #2+#4/2) -- cycle;
+}
+
+% Numbered circle badge
+\newcommand{\numbadge}[4]{%
+  \filldraw[fill=#3, draw=#3!80!black, line width=0.45pt] (#1, #2) circle (0.135);
+  \node[text=white, font=\fSmallB] at (#1, #2) {#4};
+}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1.26cm, y=1.18cm,
+  >=Latex,
+  card/.style={rounded corners=3.8pt, draw=panelBorder, fill=panelBg, line width=0.85pt},
+  subcard/.style={rounded corners=3pt, fill=white, draw=panelBorder, line width=0.65pt},
+  flowarr/.style={->, line width=0.95pt, color=slateMid},
+  fedarr/.style={<->, line width=0.9pt, color=oiBlue}
+]
+
+% ============================================================================
+% THREE CONNECTED STORY COLUMNS (x in [0, 18.60] * 1.26cm = 23.4cm)
+% ============================================================================
+% Column (a): [0.00, 4.72]
+\draw[card] (0.00, 0.00) rectangle (4.72, 9.52);
+\filldraw[rounded corners=3pt, fill=navyHdr, draw=navyHdr] (0.00, 9.60) rectangle (4.72, 10.18);
+\node[text=white, font=\fHdr] at (2.36, 9.89) {(a) Cross-Silo FL \& Data Lock};
+
+% Header Story Arrow (a) -> (b)
+\draw[->, line width=1.5pt, color=navyHdr] (4.75, 9.89) -- (5.05, 9.89);
+
+% Column (b): [5.08, 14.46]
+\draw[card] (5.08, 0.00) rectangle (14.46, 9.52);
+\filldraw[rounded corners=3pt, fill=navyHdr, draw=navyHdr] (5.08, 9.60) rectangle (14.46, 10.18);
+\node[text=white, font=\fHdr] at (9.77, 9.89) {(b) Question 1: Where Should Private Parameters Live? (Audit)};
+
+% Header Story Arrow (b) -> (c)
+\draw[->, line width=1.5pt, color=navyHdr] (14.49, 9.89) -- (14.79, 9.89);
+
+% Column (c): [14.82, 19.54]
+\draw[card] (14.82, 0.00) rectangle (19.54, 9.52);
+\filldraw[rounded corners=3pt, fill=navyHdr, draw=navyHdr] (14.82, 9.60) rectangle (19.54, 10.18);
+\node[text=white, font=\fHdr] at (17.18, 9.89) {(c) Question 2: Model Choice};
+
+% ============================================================================
+% COLUMN (a): CROSS-SILO TOPOLOGY + TWO-TIER ANTI-LEAKAGE DATA ISOLATION
+% ============================================================================
+\draw[subcard] (0.12, 5.44) rectangle (4.60, 9.38);
+\node[font=\fSec, text=slateDark] at (2.36, 9.10) {$K$ Institutions (No Raw Image Sharing)};
+
+\foreach \yl/\title/\subt in {
+  8.40/{Hospitals}/{Pathology \& Skin},
+  7.48/{Visual Sites}/{Photo, Art, Sketch},
+  6.56/{Camera Traps}/{Wildlife Sensors}%
+} {
+  \draw[rounded corners=2.2pt, fill=oiBluePale, draw=oiBlue!80!black, line width=0.6pt]
+    (0.20, \yl-0.33) rectangle (2.42, \yl+0.33);
+  \node[font=\fBold, text=slateDark, anchor=west] at (0.26, \yl+0.12) {\title};
+  \node[font=\fTiny, text=slateMid, anchor=west] at (0.26, \yl-0.14) {\subt};
+  \filldraw[rounded corners=1.2pt, fill=oiAmberPale, draw=oiVerm!85!black, line width=0.45pt]
+    (1.88, \yl+0.04) rectangle (2.36, \yl+0.26);
+  \node[font=\fTinyB, text=oiVerm!90!black] at (2.12, \yl+0.15) {Private};
+}
+
+% FedAvg Server Hub
+\draw[rounded corners=2.5pt, fill=navyHdr!7!white, draw=navyHdr, line width=0.75pt]
+  (2.98, 6.44) rectangle (4.50, 8.52);
+\node[font=\fBold, text=navyHdr, align=center] at (3.74, 8.12) {FedAvg\\Server};
+\draw[line width=0.45pt, draw=panelBorder] (3.08, 7.72) -- (4.40, 7.72);
+\node[font=\fTiny, text=slateDark, align=center] at (3.74, 7.08)
+  {Avg.\ shared\\weights $\Theta_{\mathrm{shared}}$\\[2pt]\textbf{$<\!4$~MB/round}};
+
+\draw[fedarr] (2.44, 8.32) -- (2.95, 7.92);
+\draw[fedarr] (2.44, 7.48) -- (2.95, 7.48);
+\draw[fedarr] (2.44, 6.64) -- (2.95, 7.04);
+\node[font=\fTinyB, text=oiBlue!90!black] at (2.71, 8.80) {Shared};
+
+\node[font=\fSmallB, text=oiVerm!90!black, align=center] at (2.36, 5.82)
+  {Raw images \& private modules stay on site\\[-1pt]{\normalfont\fTiny (Sub-1M backbone trained from scratch)}};
+
+% --- Bottom Subcard: Two-Tier Anti-Leakage Split Design ---
+\draw[subcard] (0.12, 0.14) rectangle (4.60, 5.26);
+\node[font=\fSec, text=slateDark] at (2.36, 4.98) {Two-Tier Split Design (213 Runs)};
+
+% Tier 1
+\node[font=\fBold, text=oiBlue!90!black, anchor=west] at (0.22, 4.62)
+  {Tier 1: 5 Dev Benchmarks (165 Runs)};
+\node[font=\fTiny, text=slateMid, anchor=west] at (0.22, 4.35)
+  {\textsf{OC10}, \textsf{PACS}, \textsf{Cam17}, \textsf{ISIC19}, \textsf{DN10} ($11 \times 3$ seeds)};
+
+\filldraw[fill=oiBlueLight, draw=oiBlue, line width=0.6pt] (0.24, 3.68) rectangle (2.30, 4.14);
+\node[font=\fSmallB, text=slateDark] at (1.27, 3.91) {TRAIN};
+\filldraw[fill=oiBlue!28!white, draw=oiBlue, line width=0.6pt] (2.30, 3.68) rectangle (3.18, 4.14);
+\node[font=\fSmallB, text=slateDark] at (2.74, 3.91) {VAL};
+\filldraw[fill=slateLight, draw=slateMid, line width=0.6pt] (3.18, 3.68) rectangle (4.48, 4.14);
+\node[font=\fTinyB, text=slateMid, align=center] at (3.83, 3.91) {TEST\\[-1pt]Sealed};
+\node[font=\fSmall, text=slateDark, anchor=west] at (0.22, 3.40)
+  {$\rightarrow$ Compare 11 models on \texttt{VAL} only (RQ1--RQ3)};
+
+\draw[panelBorder, line width=0.6pt, dashed] (0.24, 3.12) -- (4.48, 3.12);
+
+% Tier 2
+\node[font=\fBold, text=oiGreen!85!black, anchor=west] at (0.22, 2.84)
+  {Tier 2: 2 Untouched Consortia (48 Runs)};
+\node[font=\fTiny, text=slateMid, anchor=west] at (0.22, 2.57)
+  {\textsf{NICO++} ($60$ cls) \& \textsf{Terra Inc.} ($10$ cls): $8$ single-graph arms};
+
+\filldraw[fill=oiGreenLight, draw=oiGreen!85!black, line width=0.6pt] (0.24, 1.82) rectangle (2.00, 2.36);
+\node[font=\fSmallB, text=slateDark] at (1.12, 2.09) {train $70\%$};
+\filldraw[fill=oiBlueLight, draw=oiBlue, line width=0.6pt] (2.00, 1.82) rectangle (2.76, 2.36);
+\node[font=\fTinyB, text=slateDark, align=center] at (2.38, 2.09) {val\_rnd\\[-1pt]$5\%$};
+\filldraw[fill=oiAmberPale, draw=oiOrange!90!black, line width=0.6pt] (2.76, 1.82) rectangle (3.52, 2.36);
+\node[font=\fTinyB, text=slateDark, align=center] at (3.14, 2.09) {val\_sel\\[-1pt]$5\%$};
+\filldraw[fill=oiVermLight, draw=oiVerm, line width=0.7pt] (3.52, 1.82) rectangle (4.48, 2.36);
+\node[font=\fTinyB, text=oiVerm!90!black, align=center] at (4.00, 2.09) {TEST\\[-1pt]$20\%$ ($1\times$)};
+
+\node[font=\fSmall, text=slateDark, align=left, anchor=west] at (0.22, 1.02) {%
+  \textbf{1.} \texttt{val\_rnd}: pick best training round\\
+  \textbf{2.} \texttt{val\_sel}: pick $1$ model $\hat{m}$ \& SHA-256 lock\\
+  \textbf{3.} \texttt{TEST}: evaluated \textbf{once} for blind test};
+
+% ============================================================================
+% COLUMN (b): 4 PERSONALIZATION SWITCHES + 11-ARM MATRIX + RQ3 DIAGRAM
+% ============================================================================
+% --- Block B1: Fixed <1M Backbone & 4 Numbered Personalization Switches ---
+\draw[subcard] (5.20, 5.44) rectangle (14.34, 9.38);
+
+% Legend strip
+\filldraw[rounded corners=1.2pt, fill=oiBlueLight, draw=oiBlue, line width=0.55pt] (5.54, 8.98) rectangle (5.78, 9.20);
+\node[font=\fSmallB, text=slateDark, anchor=west] at (5.84, 9.09) {Shared Backbone ($<\!1$M)};
+\filldraw[rounded corners=1.2pt, fill=oiGreenLight, draw=oiGreen!85!black, line width=0.55pt] (8.78, 8.98) rectangle (9.02, 9.20);
+\node[font=\fSmallB, text=slateDark, anchor=west] at (9.08, 9.09) {Deployable Private ($\mathcal{M}_0$)};
+\filldraw[rounded corners=1.2pt, fill=oiPurpleLight, draw=oiPurpleBorder, line width=0.55pt] (12.06, 8.98) rectangle (12.30, 9.20);
+\node[font=\fSmallB, text=slateDark, anchor=west] at (12.36, 9.09) {Adapter Probe};
+
+% Switch 1 Banner above backbone (wide, centered, huge internal padding)
+\draw[rounded corners=2.4pt, fill=oiGreenPale, draw=oiGreen!85!black, line width=0.65pt]
+  (5.86, 8.22) rectangle (13.88, 8.76);
+\numbadge{6.24}{8.49}{oiGreen!85!black}{1}
+\node[font=\fSmallB, text=oiGreen!80!black, anchor=west] at (6.46, 8.49)
+  {Local Batch Norm (\textsf{PBN}): Private site stats \& affine vs.\ Shared \textsf{SBN} (improves 7/7 sets)};
+\foreach \xx in {7.04, 8.76, 10.48} {
+  \draw[->, line width=0.65pt, color=oiGreen!85!black] (\xx, 8.22) -- (\xx, 7.94);
+}
+
+% 3D Tensor Backbone (y_center = 7.34)
+\tensorblock{5.66}{7.38}{0.32}{0.86}{0.11}{slateLight}{slateMid}
+\node[font=\fTinyB, text=slateDark, align=center] at (5.66, 6.72) {Input\\[-1pt]$224^2$};
+
+\tensorblock{7.04}{7.34}{0.96}{0.80}{0.13}{oiBlueLight}{oiBlue}
+\node[font=\fTinyB, text=slateDark, align=center] at (7.04, 7.34) {Stages 1--2\\CNN $[24,48]$};
+
+\tensorblock{8.76}{7.34}{0.98}{0.70}{0.14}{oiBlueLight}{oiBlue}
+\node[font=\fTinyB, text=slateDark, align=center] at (8.76, 7.34) {Stage 3\\1-H Attention};
+
+\tensorblock{10.48}{7.34}{1.00}{0.60}{0.15}{oiBlueLight}{oiBlue}
+\node[font=\fTinyB, text=slateDark, align=center] at (10.48, 7.34) {Stage 4\\SE $[192]$};
+
+\draw[rounded corners=2pt, fill=oiBluePale, draw=oiBlue, line width=0.6pt] (11.72, 6.96) rectangle (12.06, 7.72);
+\foreach \yy in {7.08, 7.21, 7.34, 7.47, 7.60} {
+  \fill[oiBlue] (11.89, \yy) circle (1.3pt);
+}
+\node[font=\fTinyB, text=slateDark] at (11.89, 6.76) {GAP};
+
+\draw[rounded corners=2.5pt, fill=oiGreenLight, draw=oiGreen!85!black, line width=0.75pt]
+  (12.50, 6.90) rectangle (14.16, 7.78);
+\node[font=\fSmallB, text=slateDark, align=center] at (13.33, 7.34) {Classifier Head\\[-1pt]{\normalfont\fTiny Linear ($C \times 192$)}};
+
+\draw[flowarr] (5.96, 7.34) -- (6.50, 7.34);
+\draw[flowarr] (7.68, 7.34) -- (8.21, 7.34);
+\draw[flowarr] (9.42, 7.34) -- (9.92, 7.34);
+\draw[flowarr] (11.16, 7.34) -- (11.68, 7.34);
+\draw[flowarr] (12.10, 7.34) -- (12.46, 7.34);
+
+% Switch 2: Contrast Perturbation (MPCR)
+\draw[rounded corners=2.4pt, fill=oiAmberPale!65!white, draw=oiOrange!90!black, line width=0.65pt]
+  (5.32, 5.56) rectangle (8.18, 6.42);
+\numbadge{5.54}{6.18}{oiVerm}{2}
+\node[font=\fSmallB, text=oiVerm!90!black, anchor=west] at (5.72, 6.18) {Contrast Perturb.\ (\textsf{MPCR})};
+\node[font=\fTiny, text=slateDark, align=left, anchor=west] at (5.40, 5.80)
+  {Scales feature contrast in training\\[-1pt]($0$ params; preserves spatial mean)};
+\draw[->, line width=0.75pt, color=oiOrange!90!black] (7.04, 6.42) -- (7.04, 6.88);
+
+% Switch 3: Stage-4 Adapter (S3A)
+\draw[rounded corners=2.4pt, fill=oiPurpleLight!65!white, draw=oiPurpleBorder, line width=0.65pt]
+  (8.32, 5.56) rectangle (11.18, 6.42);
+\numbadge{8.54}{6.18}{oiPurple}{3}
+\node[font=\fSmallB, text=oiPurple, anchor=west] at (8.72, 6.18) {Stage-4 Adapter (\textsf{S3A})};
+\node[font=\fTiny, text=slateDark, align=left, anchor=west] at (8.40, 5.80)
+  {Rank-$16$ private spatial branch\\[-1pt]($+48$~KB private adapter state)};
+\draw[<->, line width=0.75pt, color=oiPurpleBorder] (10.48, 6.42) -- (10.48, 6.98);
+
+% Switch 4: Classifier Head Sharing
+\draw[rounded corners=2.4pt, fill=oiGreenPale, draw=oiGreen!85!black, line width=0.65pt]
+  (11.32, 5.56) rectangle (14.22, 6.42);
+\numbadge{11.54}{6.18}{oiGreen!85!black}{4}
+\node[font=\fSmallB, text=oiGreen!80!black, anchor=west] at (11.72, 6.18) {Head Personalization};
+\node[font=\fTiny, text=slateDark, align=left, anchor=west] at (11.40, 5.80)
+  {\textbf{Shared} (\textsf{PBN}) vs.\ \textbf{Shrunk} (\textsf{CCS})\\[-1pt]vs.\ \textbf{Private} (\textsf{FedPer}: \textsf{PBN}+head)};
+\draw[->, line width=0.75pt, color=oiGreen!85!black] (13.33, 6.42) -- (13.33, 6.86);
+
+% --- Block B2: Visual 11-Model Switchboard ---
+\draw[subcard] (5.20, 2.38) rectangle (14.34, 5.26);
+\node[font=\fSec, text=slateDark] at (9.77, 4.98)
+  {11 Controlled Models Built by Toggling Switches 1--4 (Same FedAvg Loop)};
+
+% Group 1: Global Anchor
+\draw[rounded corners=2pt, fill=slateLight!55!white, draw=slateMid, line width=0.55pt]
+  (5.32, 4.30) rectangle (14.22, 4.74);
+\node[font=\fSmall, text=slateDark, anchor=west] at (5.42, 4.52)
+  {\textbf{Global Baseline (1):} \textsf{SBN}: All weights \& BN shared (Switches 1--4 OFF) \quad {\fTiny\color{oiBlue!90!black}($+$\textsf{SBN+LocalStat} Tier-1 control)}};
+
+% Group 2: Deployable 1.0x Pool M0 (7 Arms)
+\draw[rounded corners=2.4pt, fill=oiGreenPale!65!white, draw=oiGreen!85!black, line width=0.9pt, dashed]
+  (5.32, 3.06) rectangle (14.22, 4.20);
+\node[font=\fBold, text=oiGreen!80!black, anchor=west] at (5.42, 3.96)
+  {Deployable $1.0\times$ Pool $\mathcal{M}_0$ (7 Candidates Sharing One Identical $953$K Inference Graph):};
+\node[font=\fSmall, text=slateDark, anchor=west] at (5.42, 3.62)
+  {$\bullet$ \textbf{Shared Head:} \textsf{PBN} {\fTiny [1]} $\;\mid\;$ \textsf{PBN+MP} {\fTiny [1+2]} $\;\mid\;$ \textsf{PBN+Prox} {\fTiny [1+FedProx]} \quad {\fTiny\color{oiGreen!80!black}($+$\textsf{PBN+FT} Tier-1 control)}};
+\node[font=\fSmall, text=slateDark, anchor=west] at (5.42, 3.28)
+  {$\bullet$ \textbf{Private / Shrunk Head:} \textsf{FedPer} {\fTiny [1+4, anchor]} $\;\mid\;$ \textsf{FedPer+MP} {\fTiny [1+2+4]} $\;\mid\;$ \textsf{CCS-U}, \textsf{CCS-C} {\fTiny [1+2+4 shrunk]}};
+
+% Group 3: Stage-4 Adapter Probes
+\draw[rounded corners=2pt, fill=oiPurpleLight!55!white, draw=oiPurpleBorder, line width=0.55pt]
+  (5.32, 2.50) rectangle (14.22, 2.94);
+\node[font=\fSmall, text=slateDark, anchor=west] at (5.42, 2.72)
+  {\textbf{Adapter Probes (3):} \textsf{S3A} {\fTiny [1+2+3]} $\;\mid\;$ \textsf{S3A-DV} {\fTiny [2-view, no priv.\ head]} $\;\mid\;$ \textsf{S3A-DV-H} {\fTiny [2-view + priv.\ head]}};
+
+% --- Block B3: Self-Explanatory Visual Diagram of RQ3 ---
+\draw[subcard] (5.20, 0.14) rectangle (14.34, 2.22);
+\node[font=\fSec, text=slateDark] at (9.77, 1.96)
+  {RQ3 Audit: Post-Hoc Head Zeroing on \texttt{VAL} vs.\ Retraining from Scratch};
+
+% Left path: Post-Hoc Zeroing
+\draw[rounded corners=2.4pt, fill=oiRedPale, draw=oiVerm, line width=0.65pt]
+  (5.32, 0.28) rectangle (9.68, 1.70);
+\node[font=\fSmallB, text=oiVerm!90!black, anchor=west] at (5.44, 1.46)
+  {Post-Hoc Zeroing (Disable Trained Head)};
+\node[font=\fSmall, text=slateDark, align=left, anchor=west] at (5.44, 0.82) {%
+  Train \textsf{S3A-DV-H} $\rightarrow$ zero head on \texttt{VAL}\\
+  \textbf{Result:} \textcolor{oiVerm!90!black}{\textbf{$0/15$ improved}} ($13$ drops, $2$ ties)};
+
+% Right path: Independent Retraining
+\draw[rounded corners=2.4pt, fill=oiGreenPale, draw=oiGreen!85!black, line width=0.65pt]
+  (9.86, 0.28) rectangle (14.22, 1.70);
+\node[font=\fSmallB, text=oiGreen!80!black, anchor=west] at (9.98, 1.46)
+  {Retraining Control (No Head from R1)};
+\node[font=\fSmall, text=slateDark, align=left, anchor=west] at (9.98, 0.82) {%
+  Train \textsf{S3A-DV} without head from scratch\\
+  \textbf{Result:} \textcolor{oiGreen!80!black}{\textbf{Higher in $8/15$ runs}} ($7$ strict flips)};
+
+% ============================================================================
+% COLUMN (c): PRE-SPECIFIED REGRET-AWARE SELECTION (ALGORITHM 1)
+% ============================================================================
+% Step 1 Card
+\draw[rounded corners=2.5pt, fill=oiBluePale, draw=oiBlue, line width=0.7pt]
+  (14.94, 7.66) rectangle (19.42, 9.38);
+\node[font=\fSec, text=oiBlue!90!black, anchor=west] at (15.04, 9.10)
+  {Step 1: Prune Exact Twin};
+\node[font=\fSmall, text=slateDark, align=left, anchor=west] at (15.04, 8.32) {%
+  On binary tasks ($C\!=\!2$, \textbf{Lemma 1}):\\
+  class-wise \textsf{CCS-C} $\equiv$ uniform \textsf{CCS-U}\\
+  $\rightarrow$ \textbf{drop duplicate before training}};
+
+% Step 2 Card with Intuitive Regret Visual
+\draw[rounded corners=2.5pt, fill=white, draw=oiBlue, line width=0.7pt]
+  (14.94, 4.72) rectangle (19.42, 7.36);
+\node[font=\fSec, text=oiBlue!90!black, anchor=west] at (15.04, 7.10)
+  {Step 2: Measure Site Regret};
+\node[font=\fSmall, text=slateDark, align=left, anchor=west] at (15.04, 5.92) {%
+  On \texttt{val\_sel} per site $k$:\\[2pt]
+  $\bullet$ Site best: $u_k$\\
+  $\bullet$ Model $m$: $a_{m,k}$\\
+  $\bullet$ Site loss: $u_k - a_{m,k}$\\[3pt]
+  \textbf{Worst:} $\widehat{R}(m)$};
+
+% Mini Visual Bar Chart on Right of Step 2
+\draw[rounded corners=2pt, fill=panelBg, draw=panelBorder, line width=0.55pt]
+  (17.44, 4.88) rectangle (19.28, 6.84);
+\node[font=\fTinyB, text=slateMid] at (18.36, 6.66) {Best $u_k$ vs.\ Model $m$};
+% Site 1
+\draw[fill=oiBlue!15!white, draw=oiBlue, line width=0.45pt] (17.56, 5.18) rectangle (17.86, 6.26);
+\fill[oiGreen!75!white] (17.56, 5.18) rectangle (17.86, 6.10);
+% Site 2 (worst loss!)
+\draw[fill=oiBlue!15!white, draw=oiBlue, line width=0.45pt] (18.06, 5.18) rectangle (18.36, 6.38);
+\fill[oiGreen!75!white] (18.06, 5.18) rectangle (18.36, 5.66);
+\draw[<->, line width=0.7pt, color=oiVerm] (18.21, 5.68) -- (18.21, 6.36);
+\node[font=\fTinyB, text=oiVerm, fill=panelBg, inner sep=0.4pt] at (18.61, 6.18) {Loss};
+% Site K
+\draw[fill=oiBlue!15!white, draw=oiBlue, line width=0.45pt] (18.84, 5.18) rectangle (19.14, 5.96);
+\fill[oiGreen!75!white] (18.84, 5.18) rectangle (19.14, 5.84);
+\draw[slateMid, line width=0.5pt] (17.50, 5.18) -- (19.20, 5.18);
+\node[font=\fTiny, text=slateMid] at (18.36, 5.02) {S1 \quad S2 \quad\;\; S$K$};
+
+% Step 3 Card
+\draw[rounded corners=2.5pt, fill=oiGreenPale, draw=oiGreen!85!black, line width=0.7pt]
+  (14.94, 2.28) rectangle (19.42, 4.42);
+\node[font=\fSec, text=oiGreen!80!black, anchor=west] at (15.04, 4.16)
+  {Step 3: Anchor-Filtered Minimax};
+\node[font=\fSmall, text=slateDark, align=left, anchor=west] at (15.04, 3.16) {%
+  \textbf{1. Anchor floor:} $\bar{a}_m \ge \bar{a}_{\textsf{FedPer}}$\\
+  \textbf{2. Pick $\hat{m}$:} Minimize worst-site loss $\widehat{R}(m)$\\
+  \textbf{3. Prop.\ 1:} Sufficient i.i.d.\ sample-size bound;\\
+  \hspace*{8pt} pairing cuts empirical error ($-49\%$ to $-63\%$)};
+
+% Step 4 Card
+\draw[rounded corners=2.5pt, fill=oiVermLight!75!white, draw=oiVerm, line width=0.75pt]
+  (14.94, 0.14) rectangle (19.42, 1.98);
+\node[font=\fSec, text=oiVerm!90!black, anchor=west] at (15.04, 1.72)
+  {Step 4: Lock \& Held-Out TEST ($1\times$)};
+\node[font=\fSmall, text=slateDark, align=left, anchor=west] at (15.04, 0.88) {%
+  SHA-256 lock $\hat{m}$ before single \texttt{TEST}:\\
+  $\bullet$ \textbf{\textsf{NICO++}} $\rightarrow$ \textbf{\textsf{PBN}} ($+1.08$~pp vs.\ \textsf{FedPer})\\
+  $\bullet$ \textbf{\textsf{Terra}} $\rightarrow$ \textbf{\textsf{FedPer+MP}} ($+0.08$~pp, wide CI)};
+
+% Vertical arrows inside Column (c)
+\draw[flowarr, color=oiBlue] (17.18, 7.66) -- (17.18, 7.36);
+\draw[flowarr, color=oiGreen!85!black] (17.18, 4.72) -- (17.18, 4.42);
+\draw[flowarr, color=oiVerm] (17.18, 2.28) -- (17.18, 1.98);
+
+% ============================================================================
+% MEANINGFUL INTER-COLUMN CONNECTORS
+% ============================================================================
+% Tier-1 VAL -> 11-Model Audit
+\draw[->, line width=1.15pt, color=oiBlue] (4.60, 3.91) -- (5.20, 3.91);
+
+% Deployable Pool M0 -> Step 1 of Selection Pipeline
+\draw[->, line width=1.2pt, color=oiGreen!85!black, rounded corners=3pt]
+  (14.22, 3.63) -- (14.64, 3.63) -- (14.64, 8.52) -- (14.94, 8.52);
+
+\end{tikzpicture}
+\end{document}

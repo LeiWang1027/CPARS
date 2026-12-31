@@ -48,6 +48,9 @@ import torch
 from torch import Tensor, nn
 from torch.utils.data import DataLoader, TensorDataset
 
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from dcrcng.config import load_config
 from dcrcng.data.dataset import ManifestDataset, read_jsonl, secure_resolve
 from dcrcng.data.transforms import evaluation_transform, training_transform
@@ -196,9 +199,9 @@ def load_scheme2a_dataset_config(
             raise PermissionError(f"{dataset} assignment_manifest SHA-256 mismatch: {a_sha} != {spec['expected_assignment_sha256']}")
         if dataset == "nicopp":
             nico_env = os.environ.get("FORTH_SCI_NICOPP_DATA_ROOT", "").strip()
-            data_root = nico_env if nico_env else "/home/cherry/下载/科研/Dataset/NICO++/DG_Benchmark/extracted"
+            data_root = nico_env if nico_env else str(ROOT / "data/nicopp")
         else:
-            data_root = t2_env if t2_env else "/media/cherry/GEIL_EXT4/forth_sci_datasets"
+            data_root = t2_env if t2_env else str(ROOT / "data/tier2_datasets")
         cfg = {
             "dataset": dataset,
             "scenario": spec["scenario"],

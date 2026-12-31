@@ -29,6 +29,9 @@ import torch.nn.functional as F
 from torch import Tensor, nn
 from torch.utils.data import DataLoader
 
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from dcrcng.data.dataset import ManifestDataset, read_jsonl
 from dcrcng.data.loaders import build_train_val_loaders
 from dcrcng.data.transforms import evaluation_transform

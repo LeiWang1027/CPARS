@@ -196,9 +196,14 @@ def build_nicopp_manifests(meta_dir: Path) -> dict[str, Any]:
 
 def build_terraincognita_manifests(meta_dir: Path) -> dict[str, Any]:
     idx_file = meta_dir / "terra_domainbed_index.json"
-    if not idx_file.is_file():
-        raise FileNotFoundError(f"Missing {idx_file}")
-    raw_items: list[dict[str, Any]] = json.loads(idx_file.read_text(encoding="utf-8"))
+    idx_gz = meta_dir / "terra_domainbed_index.json.gz"
+    if idx_file.is_file():
+        raw_items: list[dict[str, Any]] = json.loads(idx_file.read_text(encoding="utf-8"))
+    elif idx_gz.is_file():
+        import gzip
+        raw_items = json.loads(gzip.decompress(idx_gz.read_bytes()).decode("utf-8"))
+    else:
+        raise FileNotFoundError(f"Missing {idx_file} (or {idx_gz})")
     assert len(raw_items) == 24788, f"Expected 24788 Terra Incognita DomainBed entries, got {len(raw_items)}"
 
     # Group strictly by (domain, seq_id) so entire burst sequences AND any multi-box frames stay 100% together!
@@ -369,7 +374,7 @@ def main() -> None:
     parser.add_argument(
         "--meta-dir",
         type=Path,
-        default=Path("./data/holdout_meta"),
+        default=Path(__file__).resolve().parent / "data/holdout_meta",
     )
     args = parser.parse_args()
     nico_audit = build_nicopp_manifests(args.meta_dir)

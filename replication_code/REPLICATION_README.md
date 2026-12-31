@@ -1,48 +1,28 @@
-# CPARS Replication Package and Portable Path Mapping
+# CPARS Replication Package: Execution Stages, Portable Paths, and Provenance
 
-This directory and the companion `../artifacts_scheme2a_213runs/` archive provide the complete protocol, deterministic split builders, training/control runners, split-fingerprint audits, and read-only JSON ledgers for *Controlled Personalization Auditing and Pre-Specified Regret-Aware Model Selection for Lightweight Cross-Silo Federated Learning*.
+This directory (`replication_code/`), together with `../DCR-CNG/` (frozen `OC10` and `PACS` control configs and split manifests) and `../artifacts_scheme2a_213runs/` (frozen experimental ledgers), forms a self-contained code and data-audit release.
 
-## 1. Directory Contents
+## 1. Standalone Package Completeness
 
-### A. Frozen Experimental Ledgers (`../artifacts_scheme2a_213runs/`)
-- `ledger_latest_runs.json` (`SHA-256: aefae5c0eb0e635a30015e8e66b03cf7de543d257b99922d378a0b8b1fa5ee9d`): Full 213-run primary experimental ledger (`165` Tier-1 development runs across `11` arms + `48` Tier-2 runs across `8` single-stream `1.0x` arms, seeds `{45, 46, 47}`).
-- `locked_selection_manifest.json` (`SHA-256: e552d297d3d8c0f0e158aefbf778b285ef36777a7441b5aa222e146ef8126596`) and `.sha256` sidecar: Timestamped pre-test round locks (`val_rnd`) and Algorithm 1 consortium selections (`val_sel`) recorded prior to held-out `TEST` execution.
-- `SCHEME2A_BLIND_HOLDOUT_TEST_REPORT.json` (`SHA-256: f76dbe6b0ba7a4367a40f35d7df77e13b73f43d794074a798c085a49cef8002a`): Single held-out `TEST` evaluation report on participating sites of `NICO++` (`17,775` images) and `Terra Incognita` (`4,960` entries / `1,662` bursts) with 2,000-draw conditional bootstrap confidence intervals.
-- `tier1_bn_and_ft_controls_report.json` (`SHA-256: cf4ac95a93bcee86703b80c933ded9914787a48f7466ee48e7bc69a0f8dbb3f8`): 15-run Tier-1 development-only (`TRAIN -> VAL`, `test_access_allowed=False`) diagnostic control records (`SBN+LocalStat` one-pass cumulative BN recalibration, `PBN+FT-Head`, and `PBN+FT-Full`).
-- `cam17_patient_overlap_and_clean_val_sensitivity.json`: Per-hospital patient intersection table (`50` slides across `43` patients; `train ∩ val = 4` patients) and conditional strictly patient-disjoint `VAL` sensitivity (`1,695` patches across `hospitals 1-4`, `test_access_allowed=False`).
+No external private repositories are required:
+- `dcrcng/` bundles the standardized four-stage sub-1M control backbone (`fedavg_base_stage3`, `953,170` parameters at `C=10`), deterministic RNG seeding, SHA-256 sidecar/manifest verification, and sample-weighted FedAvg helpers.
+- `../DCR-CNG/configs/fair_controls/` and `../DCR-CNG/data/{manifests,assignments}/` provide the frozen `officecaltech10` and `pacs` anchor configurations (`.sha256`-verified) and deterministic split manifests.
+- `data/holdout_meta/` includes the official `NICO_DG` train/test lists and `terra_domainbed_index.json` (`24,788` entries grouped into `8,242` `seq_id` bursts), allowing `python replication_code/prepare_scheme2a_holdouts.py` to regenerate the exact Tier-2 split manifests offline.
+- Rebuilding raw `Fed-ISIC2019` splits from HuggingFace Parquet tables via `prepare_three_benchmarks.py` optionally uses `pyarrow>=14.0.0`.
 
-### B. Training, Protocol, and Split-Generation Scripts (`replication_code/`)
-- `kbs_scheme2a_protocol.py` and `run_kbs_scheme2a.py`: Two-tier split governance (`test_access_allowed=False` hard guard on Tier 1), Algorithm 1 selection rule, SHA-256 manifest locking, and single held-out `TEST` runner.
-- `models_exp.py`, `fedarc.py` (`MPCR`), `fedccs.py` (`CCS-U` / `CCS-C` and Lemma 1 discrepancy audit), `feds3a.py` (`S3A`), `feds3a_dv.py` (`S3A-DV` / `S3A-DV-H` and RQ3 head-zeroing diagnostic), `train_exp.py`, and `run_feds3a_bakeoff.py`: Sub-1M control backbone, controlled probes, and stateless per-round sample-weighted FedAvg loop.
-- `run_tier1_bn_and_ft_controls.py`: Tier-1 development-only one-pass cumulative BN recalibration (`SBN+LocalStat`) and matched 1-round (`1` and `5` local epochs) post-`PBN` fine-tuning (`PBN+FT-Head`, `PBN+FT-Full`) runner.
-- `prepare_three_benchmarks.py`, `prepare_scheme2a_holdouts.py`, and `split_audits/*.audit.json`: Deterministic manifest generators and cryptographic split-fingerprint summaries for `Cam17`, `ISIC19`, `DN10`, `NICO++`, and `Terra Incognita`.
+Run `python scripts/smoke_test_training_pipeline.py` from the repository root to test all CLI entry points, config loaders, 11-arm parameter profiles, 1-round 2-silo synthetic FL training, RQ3 head zeroing, and `SBN+LocalStat` recalibration in ~15 seconds on CPU.
 
-## 2. Portable Environment Variables and Determinism
+## 2. Four Distinct Pipeline Stages
 
-All runners resolve dataset roots via portable environment variables so no hardcoded local paths need editing:
+1. **Federated Training & Tier-1 Controls (`run_kbs_scheme2a.py`, `run_tier1_bn_and_ft_controls.py`)**:
+   - Trains models using `TRAIN` and round-selection `VAL` (`val_rnd` on Tier 2), with `test_access_allowed=False` hard-enforced throughout training and Tier-1 controls.
+2. **Pre-Test Selection Locking (`eval_kbs_scheme2a_offline_and_test.py --mode lock-selection`)**:
+   - Evaluates Tier-2 locked best-round checkpoints on disjoint `val_sel`, runs Algorithm 1, and writes `locked_selection_manifest.json` + `.sha256` before any test loader is created.
+3. **One-Time Guarded Tier-2 Test & Paired Resampling (`eval_kbs_scheme2a_offline_and_test.py --mode unseal-blind-test`)**:
+   - Enforces one-time `.test-consumed.json` tokens on `nicopp` and `terraincognita` (hard-rejecting all five Tier-1 development datasets) and computes 2,000-draw domain-stratified / `seq_id` burst-cluster paired bootstrap intervals (`_compute_paired_block_bootstrap`).
+4. **Archived Summary Verification & Dynamic Plotting (`scripts/verify_cpars_ledgers.py`, `scripts/generate_kbs_scheme2a_figures.py`)**:
+   - Operates strictly on the frozen JSON ledgers in `../artifacts_scheme2a_213runs/` (no raw images or `.pt` weights required) and derives all panels of Figures 2–4 dynamically from the archived records.
 
-```bash
-export CUBLAS_WORKSPACE_CONFIG=:4096:8
-export FORTH_SCI_TIER1_DATA_ROOT=/path/to/tier1_datasets
-export FORTH_SCI_TIER2_DATA_ROOT=/path/to/tier2_datasets
-export FORTH_SCI_NICOPP_DATA_ROOT=/path/to/NICOpp
-```
+## 3. Provenance of Legacy `split_audits/*.jsonl.audit.json` Fields
 
-### Quick Ledger & Checksum Verification (Python 3 + NumPy Only, Zero Image/GPU Needed)
-
-```bash
-python -c "
-import hashlib, pathlib
-expected = {
-    'ledger_latest_runs.json': 'aefae5c0eb0e635a30015e8e66b03cf7de543d257b99922d378a0b8b1fa5ee9d',
-    'locked_selection_manifest.json': 'e552d297d3d8c0f0e158aefbf778b285ef36777a7441b5aa222e146ef8126596',
-    'SCHEME2A_BLIND_HOLDOUT_TEST_REPORT.json': 'f76dbe6b0ba7a4367a40f35d7df77e13b73f43d794074a798c085a49cef8002a',
-    'tier1_bn_and_ft_controls_report.json': 'cf4ac95a93bcee86703b80c933ded9914787a48f7466ee48e7bc69a0f8dbb3f8',
-}
-root = pathlib.Path('../artifacts_scheme2a_213runs')
-for fname, sha in expected.items():
-    got = hashlib.sha256((root / fname).read_bytes()).hexdigest()
-    assert got == sha, f'{fname}: {got} != {sha}'
-    print('OK:', fname, got)
-"
-```
+The files `split_audits/{camelyon17,fedisic2019,domainnet10}.jsonl.audit.json` retain their original byte-exact audit records from initial split construction (prior to the unpublished seeds `{42, 43, 44}` pilot exploration), when those manifests were tagged `"blind_confirmatory_benchmark": true` and `"test_split_previously_accessed": false`. Because pilot runs subsequently accessed Tier-1 test splits (Section 2.3 and Supplementary Table S1 of the manuscript), CPARS (`seeds {45, 46, 47}`) demoted all five Tier-1 sets (`OC10, PACS, Cam17, ISIC19, DN10`) to development-only (`DEV_5_DATASETS`, `test_access_allowed=False`) and introduced untouched `NICO++` and `Terra Incognita` as the sole held-out external confirmation consortia.

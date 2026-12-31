@@ -136,15 +136,15 @@
 \filldraw[fill=oiBlue!28!white, draw=oiBlue, line width=0.6pt] (2.30, 3.68) rectangle (3.18, 4.14);
 \node[font=\fSmallB, text=slateDark] at (2.74, 3.91) {VAL};
 \filldraw[fill=slateLight, draw=slateMid, line width=0.6pt] (3.18, 3.68) rectangle (4.48, 4.14);
-\node[font=\fTinyB, text=slateMid, align=center] at (3.83, 3.91) {TEST\\[-1pt]Sealed};
+\node[font=\fTinyB, text=slateMid, align=center] at (3.83, 3.91) {TEST\\[-1pt]Unused};
 \node[font=\fSmall, text=slateDark, anchor=west] at (0.22, 3.40)
-  {$\rightarrow$ Compare 11 models on \texttt{VAL} only (RQ1--RQ3)};
+  {$\rightarrow$ Compare 11 arms on \texttt{VAL} (no \texttt{TEST} in runs)};
 
 \draw[panelBorder, line width=0.6pt, dashed] (0.24, 3.12) -- (4.48, 3.12);
 
 % Tier 2
 \node[font=\fBold, text=oiGreen!85!black, anchor=west] at (0.22, 2.84)
-  {Tier 2: 2 Untouched Consortia (48 Runs)};
+  {Tier 2: 2 Held-Out Benchmarks (48 Runs)};
 \node[font=\fTiny, text=slateMid, anchor=west] at (0.22, 2.57)
   {\textsf{NICO++} ($60$ cls) \& \textsf{Terra Inc.} ($10$ cls): $8$ single-graph arms};
 
@@ -158,9 +158,9 @@
 \node[font=\fTinyB, text=oiVerm!90!black, align=center] at (4.00, 2.09) {TEST\\[-1pt]$20\%$ ($1\times$)};
 
 \node[font=\fSmall, text=slateDark, align=left, anchor=west] at (0.22, 1.02) {%
-  \textbf{1.} \texttt{val\_rnd}: pick best training round\\
-  \textbf{2.} \texttt{val\_sel}: pick $1$ model $\hat{m}$ \& SHA-256 lock\\
-  \textbf{3.} \texttt{TEST}: evaluated \textbf{once} for blind test};
+  \textbf{1.} \texttt{val\_rnd}: choose checkpoint round\\
+  \textbf{2.} \texttt{val\_sel}: choose configuration \& SHA-256 lock\\
+  \textbf{3.} \texttt{TEST}: participating sites evaluated \textbf{once}};
 
 % ============================================================================
 % COLUMN (b): 4 PERSONALIZATION SWITCHES + 11-ARM MATRIX + RQ3 DIAGRAM
@@ -251,13 +251,13 @@
 \draw[rounded corners=2pt, fill=slateLight!55!white, draw=slateMid, line width=0.55pt]
   (5.32, 4.30) rectangle (14.22, 4.74);
 \node[font=\fSmall, text=slateDark, anchor=west] at (5.42, 4.52)
-  {\textbf{Global Baseline (1):} \textsf{SBN}: All weights \& BN shared (Switches 1--4 OFF) \quad {\fTiny\color{oiBlue!90!black}($+$\textsf{SBN+LocalStat} Tier-1 control)}};
+  {\textbf{Shared-BN Control (outside $\mathcal{M}_0$):} \textsf{SBN}: All weights \& BN shared \quad {\fTiny\color{oiBlue!90!black}($+$\textsf{SBN+LocalStat} dev ctrl)}};
 
 % Group 2: Deployable 1.0x Pool M0 (7 Arms)
 \draw[rounded corners=2.4pt, fill=oiGreenPale!65!white, draw=oiGreen!85!black, line width=0.9pt, dashed]
   (5.32, 3.06) rectangle (14.22, 4.20);
 \node[font=\fBold, text=oiGreen!80!black, anchor=west] at (5.42, 3.96)
-  {Deployable $1.0\times$ Pool $\mathcal{M}_0$ (7 Candidates Sharing One Identical $953$K Inference Graph):};
+  {Initial Pool $\mathcal{M}_0$ (7 Single-Graph $953$K Candidates $\rightarrow$ 6--7 Deduplicated $\mathcal{M}$):};
 \node[font=\fSmall, text=slateDark, anchor=west] at (5.42, 3.62)
   {$\bullet$ \textbf{Shared Head:} \textsf{PBN} {\fTiny [1]} $\;\mid\;$ \textsf{PBN+MP} {\fTiny [1+2]} $\;\mid\;$ \textsf{PBN+Prox} {\fTiny [1+FedProx]} \quad {\fTiny\color{oiGreen!80!black}($+$\textsf{PBN+FT} Tier-1 control)}};
 \node[font=\fSmall, text=slateDark, anchor=west] at (5.42, 3.28)
@@ -352,9 +352,9 @@
 \node[font=\fSec, text=oiVerm!90!black, anchor=west] at (15.04, 1.72)
   {Step 4: Lock \& Held-Out TEST ($1\times$)};
 \node[font=\fSmall, text=slateDark, align=left, anchor=west] at (15.04, 0.88) {%
-  SHA-256 lock $\hat{m}$ before single \texttt{TEST}:\\
+  All 3 rules chose the same locked arm:\\
   $\bullet$ \textbf{\textsf{NICO++}} $\rightarrow$ \textbf{\textsf{PBN}} ($+1.08$~pp vs.\ \textsf{FedPer})\\
-  $\bullet$ \textbf{\textsf{Terra}} $\rightarrow$ \textbf{\textsf{FedPer+MP}} ($+0.08$~pp, wide CI)};
+  $\bullet$ \textbf{\textsf{Terra}} $\rightarrow$ \textbf{\textsf{FedPer+MP}} ($+0.08$~pp, CI spans 0)};
 
 % Vertical arrows inside Column (c)
 \draw[flowarr, color=oiBlue] (17.18, 7.66) -- (17.18, 7.36);

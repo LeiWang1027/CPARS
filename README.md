@@ -1,8 +1,9 @@
-# CPARS: Controlled Personalization Auditing and Pre-Specified Regret-Aware Model Selection for Lightweight Cross-Silo Federated Learning
+# CPARS: What Should Be Personalized in Lightweight Cross-Silo Federated Learning? A Controlled Study Across Seven Benchmarks
 
 Official self-contained replication package, cryptographic pre-test lock manifests, 213-run primary JSON ledgers, 15-run Tier-1 diagnostic control ledgers, and training/evaluation scripts for:
 
-> **Controlled Personalization Auditing and Pre-Specified Regret-Aware Model Selection for Lightweight Cross-Silo Federated Learning**
+> **What Should Be Personalized in Lightweight Cross-Silo Federated Learning? A Controlled Study Across Seven Benchmarks**  
+> *(Protocol acronym: **CPARS** — Controlled Personalization Auditing and Regret-Aware Selection)*
 
 ---
 
@@ -20,7 +21,8 @@ CPARS/
 │   ├── locked_selection_manifest.json.sha256                # SHA-256 lock digest recorded prior to single TEST evaluation
 │   ├── SCHEME2A_BLIND_HOLDOUT_TEST_REPORT.json              # Participating-site held-out TEST report (NICO++ & Terra Incognita)
 │   ├── tier1_bn_and_ft_controls_report.json                 # 15 Tier-1 dev-only controls (SBN+LocalStat, PBN+FT-Head, PBN+FT-Full)
-│   └── cam17_patient_overlap_and_clean_val_sensitivity.json # Cam17 50-slide/43-patient overlap table & 1,695-patch (5-patient) check
+│   ├── cam17_patient_overlap_and_clean_val_sensitivity.json # Cam17 50-slide/43-patient overlap table & 1,695-patch (5-patient) check
+│   └── rq3_15pairs_three_windows.csv                        # Seed-by-seed 15-pair RQ3 table (Supplementary Table S4)
 ├── DCR-CNG/
 │   ├── configs/fair_controls/                               # Frozen seed-42 anchor configs + .sha256 sidecars (OC10 & PACS)
 │   └── data/{manifests,assignments}/                        # Deterministic split & client-assignment JSONLs (OC10 & PACS)
@@ -73,9 +75,9 @@ python scripts/smoke_test_training_pipeline.py
 
 ---
 
-## 3. Reproducing Vector Figures Dynamically From Frozen Ledgers
+## 3. Reproducing Vector Figures From Archived Ledgers
 
-All panels of Figures 2–4 (including Figure 4c accuracy, SD, regret, and bootstrap CI badges) are computed dynamically from the frozen JSON files (and Figure 1 compiles from `figures_scheme2a/Fig1_Diagnostic_Governance_Framework.tex` if `pdflatex` is on `PATH`):
+All plotted data series in Figures 2–4 (including Figure 4c accuracy, SD, regret, and bootstrap CI badges) are computed from the archived JSON records, and Figure 1 compiles directly from `figures_scheme2a/Fig1_Diagnostic_Governance_Framework.tex` when `pdflatex` is on `PATH`:
 
 ```bash
 python scripts/generate_kbs_scheme2a_figures.py \
@@ -99,14 +101,20 @@ export FORTH_SCI_NICOPP_DATA_ROOT=/path/to/NICOpp
 ```
 
 1. **Stage 1 — Federated Training & Tier-1 Diagnostic Controls (`test_access_allowed=False`)**:
-   - `python replication_code/run_kbs_scheme2a.py --help` trains the 11 Tier-1 development arms (`OC10, PACS, Cam17, ISIC19, DN10`, `TEST` loading disabled) and 8 Tier-2 `1.0x` arms (`NICO++, Terra Incognita`, evaluating `val_rnd` per round and disjoint `val_sel` once at the locked best round).
+   - Single-run development example (e.g., training `PBN` on `Office-Caltech10` seed `45` once `OfficeCaltech10/` is placed under `FORTH_SCI_TIER1_DATA_ROOT`):
+     ```bash
+     python replication_code/run_kbs_scheme2a.py \
+       --output-root ./outputs/scheme2a_dev \
+       --datasets officecaltech10 --seeds 45 --arms B_private_bn --device cuda:0
+     ```
+   - Full suite options (`--help`): `run_kbs_scheme2a.py` trains the 11 Tier-1 development arms (`OC10, PACS, Cam17, ISIC19, DN10`, `TEST` loading disabled) and 8 Tier-2 `1.0x` arms (`NICO++, Terra Incognita`, evaluating `val_rnd` per round and recording disjoint `val_sel` once at the selected round).
    - `python replication_code/run_tier1_bn_and_ft_controls.py --help` runs Tier-1 development-only one-pass cumulative BN recalibration (`SBN+LocalStat`) and matched post-`PBN` fine-tuning (`PBN+FT-Head`, `PBN+FT-Full`).
 2. **Stage 2 — Pre-Test SHA-256 Selection Lock**:
-   - `python replication_code/eval_kbs_scheme2a_offline_and_test.py --mode lock-selection ...` verifies checkpoint hashes on disk and writes `locked_selection_manifest.json` + `.sha256` before any `TEST` loader is constructed.
+   - `python replication_code/eval_kbs_scheme2a_offline_and_test.py --mode lock-selection ...` reads the recorded `val_sel` scores, verifies checkpoint SHA-256 hashes on disk, runs Algorithm 1 alongside `MacroBest` and `WorstBest`, and writes `locked_selection_manifest.json` + `.sha256` before any `TEST` loader is constructed.
 3. **Stage 3 — Single Held-Out Tier-2 Test & 2,000-Draw Paired Bootstrap**:
    - `python replication_code/eval_kbs_scheme2a_offline_and_test.py --mode unseal-blind-test --confirm-one-time-blind-test ...` registers an exclusive `.test-consumed.json` token per locked Tier-2 checkpoint, evaluates `NICO++` and `Terra Incognita` held-out test splits once, and executes `_compute_paired_block_bootstrap` (`2,000` domain-stratified or `seq_id` burst-cluster draws, `boot_seed=20261226`).
 4. **Scope of Archived Files & Provenance Note**:
-   - Raw `.pt` model checkpoints and per-image test prediction vectors are omitted from this Git archive for storage size; consequently, the archived JSON reports verify all point estimates, per-site/per-seed test accuracies, and reported bootstrap intervals directly, whereas re-drawing image/burst bootstrap samples from scratch requires checkpoints produced in Stages 1–3.
+   - Raw `.pt` model checkpoints and per-image test prediction vectors are omitted from this Git archive; accordingly, the archived run- and site-level JSON summaries support recalculation of the principal point estimates and comparison with the reported bootstrap intervals, whereas independently re-drawing the original bootstrap resamples requires paired prediction records or checkpoints produced in Stages 1–3.
    - **Legacy Split-Audit Metadata Note**: `replication_code/split_audits/{camelyon17,fedisic2019,domainnet10}.jsonl.audit.json` preserve immutable split-creation metadata from initial dataset preparation (prior to the unpublished seeds `{42, 43, 44}` pilot screen), when those splits still carried `"blind_confirmatory_benchmark": true` and `"test_split_previously_accessed": false`. Following pilot access to Tier-1 test splits (disclosed in Section 2.3 and Supplementary Table S1), CPARS (`seeds {45, 46, 47}`) demoted all five Tier-1 benchmarks to `DEV_5_DATASETS` (`test_access_allowed=False` enforced in `kbs_scheme2a_protocol.py` and `run_kbs_scheme2a.py`) and introduced untouched `NICO++` and `Terra Incognita` as the sole Tier-2 held-out confirmation benchmarks.
 
 ---

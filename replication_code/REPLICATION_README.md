@@ -15,13 +15,13 @@ Run `python scripts/smoke_test_training_pipeline.py` from the repository root to
 ## 2. Four Distinct Pipeline Stages
 
 1. **Federated Training & Tier-1 Controls (`run_kbs_scheme2a.py`, `run_tier1_bn_and_ft_controls.py`)**:
-   - Trains models using `TRAIN` and round-selection `VAL` (`val_rnd` on Tier 2), with `test_access_allowed=False` hard-enforced throughout training and Tier-1 controls.
+   - Trains models using `TRAIN` and round-selection `VAL` (`val_rnd` on Tier 2, recording disjoint `val_sel` once at the selected round), with `test_access_allowed=False` hard-enforced throughout training and Tier-1 controls.
 2. **Pre-Test Selection Locking (`eval_kbs_scheme2a_offline_and_test.py --mode lock-selection`)**:
-   - Evaluates Tier-2 locked best-round checkpoints on disjoint `val_sel`, runs Algorithm 1, and writes `locked_selection_manifest.json` + `.sha256` before any test loader is created.
+   - Reads the recorded Tier-2 `val_sel` summaries, verifies checkpoint SHA-256 hashes on disk, runs Algorithm 1 alongside `MacroBest` and `WorstBest`, and writes `locked_selection_manifest.json` + `.sha256` before any test loader is created.
 3. **One-Time Guarded Tier-2 Test & Paired Resampling (`eval_kbs_scheme2a_offline_and_test.py --mode unseal-blind-test`)**:
    - Enforces one-time `.test-consumed.json` tokens on `nicopp` and `terraincognita` (hard-rejecting all five Tier-1 development datasets) and computes 2,000-draw domain-stratified / `seq_id` burst-cluster paired bootstrap intervals (`_compute_paired_block_bootstrap`).
-4. **Archived Summary Verification & Dynamic Plotting (`scripts/verify_cpars_ledgers.py`, `scripts/generate_kbs_scheme2a_figures.py`)**:
-   - Operates strictly on the frozen JSON ledgers in `../artifacts_scheme2a_213runs/` (no raw images or `.pt` weights required) and derives all panels of Figures 2–4 dynamically from the archived records.
+4. **Archived Summary Verification & Plotting (`scripts/verify_cpars_ledgers.py`, `scripts/generate_kbs_scheme2a_figures.py`)**:
+   - Operates strictly on the frozen JSON ledgers in `../artifacts_scheme2a_213runs/` (no raw images or `.pt` weights required) and computes all plotted data series in Figures 2–4 from the archived records.
 
 ## 3. Provenance of Legacy `split_audits/*.jsonl.audit.json` Fields
 

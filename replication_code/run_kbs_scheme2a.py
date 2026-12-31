@@ -197,7 +197,9 @@ def load_scheme2a_dataset_config(
             raise PermissionError(f"{dataset} content_manifest SHA-256 mismatch: {c_sha} != {spec['expected_content_sha256']}")
         if "expected_assignment_sha256" in spec and a_sha != spec["expected_assignment_sha256"]:
             raise PermissionError(f"{dataset} assignment_manifest SHA-256 mismatch: {a_sha} != {spec['expected_assignment_sha256']}")
-        if dataset == "nicopp":
+        if dataset in BENCHMARK_SPECS:
+            data_root = t1_env or str(ROOT / "data/tier1_datasets")
+        elif dataset == "nicopp":
             nico_env = os.environ.get("FORTH_SCI_NICOPP_DATA_ROOT", "").strip()
             data_root = nico_env if nico_env else str(ROOT / "data/nicopp")
         else:

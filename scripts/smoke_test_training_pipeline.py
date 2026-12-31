@@ -51,12 +51,47 @@ def main() -> None:
         print(f"  [OK] python replication_code/{cli} --help")
 
     print("\n=== 2. Testing Frozen Config & SHA-256 Sidecar/Manifest Loading ===")
-    from run_kbs_scheme2a import load_scheme2a_dataset_config
+    import os
+    from tempfile import TemporaryDirectory
+    import run_kbs_scheme2a as runner
 
     for ds, expected_c in [("officecaltech10", 10), ("pacs", 7)]:
-        cfg, proj, hmeta = load_scheme2a_dataset_config(ds, seed=45, workers=0)
+        cfg, proj, hmeta = runner.load_scheme2a_dataset_config(ds, seed=45, workers=0)
         assert cfg["num_classes"] == expected_c and cfg["training_seed"] == 45
         print(f"  [OK] {ds}: C={expected_c}, anchor_sha256={hmeta['anchor_config_sha256'][:16]}...")
+
+    # Also verify that Tier-1 BENCHMARK_SPECS (camelyon17, fedisic2019, domainnet10) resolve to
+    # FORTH_SCI_TIER1_DATA_ROOT even when FORTH_SCI_TIER2_DATA_ROOT differs.
+    with TemporaryDirectory() as tmp_dir:
+        tmp_top = Path(tmp_dir)
+        t1_root, t2_root = tmp_top / "tier1_root", tmp_top / "tier2_root"
+        t1_root.mkdir()
+        t2_root.mkdir()
+        old_t1 = os.environ.get("FORTH_SCI_TIER1_DATA_ROOT")
+        old_t2 = os.environ.get("FORTH_SCI_TIER2_DATA_ROOT")
+        old_here = runner.HERE
+        try:
+            os.environ["FORTH_SCI_TIER1_DATA_ROOT"] = str(t1_root)
+            os.environ["FORTH_SCI_TIER2_DATA_ROOT"] = str(t2_root)
+            runner.HERE = tmp_top
+            (tmp_top / "data/manifests").mkdir(parents=True)
+            (tmp_top / "data/assignments").mkdir(parents=True)
+            for ds, spec in runner.BENCHMARK_SPECS.items():
+                (tmp_top / f"data/manifests/{ds}.jsonl").touch()
+                (tmp_top / f"data/assignments/{ds}_{spec['scenario']}.jsonl").touch()
+                cfg_ds, _, _ = runner.load_scheme2a_dataset_config(ds, seed=45, workers=0)
+                assert Path(cfg_ds["data_root"]) == t1_root, f"{ds} resolved to {cfg_ds['data_root']} != {t1_root}"
+            print("  [OK] camelyon17, fedisic2019, domainnet10 resolve strictly to FORTH_SCI_TIER1_DATA_ROOT")
+        finally:
+            runner.HERE = old_here
+            if old_t1 is None:
+                os.environ.pop("FORTH_SCI_TIER1_DATA_ROOT", None)
+            else:
+                os.environ["FORTH_SCI_TIER1_DATA_ROOT"] = old_t1
+            if old_t2 is None:
+                os.environ.pop("FORTH_SCI_TIER2_DATA_ROOT", None)
+            else:
+                os.environ["FORTH_SCI_TIER2_DATA_ROOT"] = old_t2
 
     print("\n=== 3. Verifying All 11 Sub-1M Arm Profiles at C=10 (Table 3) ===")
     from kbs_scheme2a_protocol import (
@@ -100,7 +135,7 @@ def main() -> None:
         gen = torch.Generator().manual_seed(45 + len(k))
         silo_loaders[k] = DataLoader(TensorDataset(imgs, lbls), batch_size=4, shuffle=True, generator=gen)
 
-    for arm in ("A_shared_bn", "B_private_bn", "D_fedper", "G_ccs_classwise", "K_feds3a_dv_h"):
+    for arm in SCHEME2A_ALL_ARMS:
         model = build_scheme2a_model(arm, num_classes=4).to(device)
         pkeys = scheme2a_private_state_keys(arm, model)
         all_keys = tuple(model.state_dict().keys())

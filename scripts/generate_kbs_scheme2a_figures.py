@@ -21,6 +21,7 @@ import json
 import math
 from pathlib import Path
 import re
+import shutil
 import statistics
 import subprocess
 
@@ -115,16 +116,22 @@ def _kendall_tau_b(x: np.ndarray, y: np.ndarray) -> float:
     return (conc - disc) / denom if denom > 0 else 0.0
 
 
-def build_fig1_framework(out_dir: Path) -> None:
-    tex_path = out_dir / "Fig1_Diagnostic_Governance_Framework.tex"
-    if tex_path.exists():
-        subprocess.run(
-            ["pdflatex", "-interaction=nonstopmode", tex_path.name],
-            cwd=str(out_dir),
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
+def build_fig1_framework(out_dir: Path) -> bool:
+    tex_path = Path(__file__).resolve().parents[1] / "figures_scheme2a" / "Fig1_Diagnostic_Governance_Framework.tex"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if not tex_path.is_file() or shutil.which("pdflatex") is None:
+        print("[SKIP] Fig. 1 requires the bundled TeX source and pdflatex.")
+        return False
+    subprocess.run(
+        ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", str(tex_path)],
+        cwd=str(out_dir),
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    for ext in (".aux", ".log"):
+        (out_dir / f"{tex_path.stem}{ext}").unlink(missing_ok=True)
+    return True
 
 
 def build_fig2_localization(runs: list[dict], out_dir: Path) -> None:
@@ -165,20 +172,20 @@ def build_fig2_localization(runs: list[dict], out_dir: Path) -> None:
            alpha=0.88, label="Macro Acc: Local BN helps 7/7 tasks ($p=0.0156$)", error_kw={"lw": 0.8}, zorder=3)
     ax.bar(x + w / 2, bal_m, width=w, yerr=bal_sd, capsize=2.2, color=OI_VERMILION, edgecolor=OI_DARK, linewidth=0.45,
            alpha=0.86, label="Class-Balanced Acc (monitors minority recall)", error_kw={"lw": 0.8}, zorder=3)
-    ax.text(2.0, 13.0, "Tier-1 VAL (5 Dev Sets)", ha="center", fontsize=7.3, color=OI_GRAY, fontweight="bold")
+    ax.text(2.0, 13.0, "Development VAL (5 Sets)", ha="center", fontsize=7.3, color=OI_GRAY, fontweight="bold")
     ax.text(5.85, 13.0, "Tier-2 val_rnd", ha="center", fontsize=7.3, color=OI_GRAY, fontweight="bold")
     ax.set_xticks(x)
     ax.set_xticklabels([lbl for _, lbl in ordered_7], fontsize=7.3)
     ax.set_xlim(-0.62, 6.98)
     ax.set_ylim(-6.9, 14.5)
     ax.set_xlabel("Benchmark (Training Label-Prior Skew JS, bits)")
-    ax.set_ylabel("Gain from Local BN: PBN $-$ SBN (pp)")
-    ax.set_title("(a) Switch 1: Local vs. Global Batch Norm (Helps 7/7 Tasks)", fontweight="bold")
+    ax.set_ylabel("Best-Round Gain: PBN $-$ SBN (pp)")
+    ax.set_title("(a) Best-Round Local vs. Shared BN (Mean $\\pm$ SD; Helps 7/7 Sets)", fontweight="bold")
     ax.grid(axis="y", zorder=1)
     ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.95, fontsize=6.6)
     ax.annotate(
-        "Severe class skew:\nBalAcc $-3.13$ pp",
-        xy=(6.35 + w / 2, -3.25),
+        f"Severe class skew:\nBalAcc ${bal_m[-1]:+.2f}$ pp",
+        xy=(6.35 + w / 2, bal_m[-1] - 0.12),
         xytext=(4.76, -6.25),
         fontsize=6.7,
         fontweight="bold",
@@ -196,8 +203,8 @@ def build_fig2_localization(runs: list[dict], out_dir: Path) -> None:
         ("camelyon17", "Cam17", OI_GREEN, "^", True),
         ("fedisic2019", "ISIC19", OI_VERMILION, "D", True),
         ("domainnet10", "DN10", OI_ORANGE, "P", True),
-        ("nicopp", "NICO++ (val_rnd)", OI_SKY, "o", False),
-        ("terraincognita", "Terra (val_rnd)", OI_GRAY, "v", False),
+        ("nicopp", "NICO++ (open, excl.)", OI_SKY, "o", False),
+        ("terraincognita", "Terra (open, excl.)", OI_GRAY, "v", False),
     ]
     ax.axhline(0.0, color=OI_DARK, lw=0.75, zorder=1)
 
@@ -252,7 +259,7 @@ def build_fig2_localization(runs: list[dict], out_dir: Path) -> None:
             bbox={"boxstyle": "round,pad=0.18", "fc": "#F8FAFC", "ec": OI_GRAY, "lw": 0.55})
     ax.text(1240.0, 4.70, "$\\uparrow$ Private head better", ha="right", va="center", fontsize=6.4, color=OI_GREEN, fontweight="bold")
     ax.text(1240.0, -2.20, "$\\downarrow$ Shared head better", ha="right", va="center", fontsize=6.4, color=OI_VERMILION, fontweight="bold")
-    ax.annotate("OC10-dslr (14 val imgs):\n$-4.76$ pp (high leverage)", xy=(10.8, -4.76), xytext=(15.5, -6.45),
+    ax.annotate("OC10-dslr (108 tr, 14 val):\n$-4.76$ pp (high leverage)", xy=(10.8, -4.76), xytext=(15.5, -6.45),
                 fontsize=6.2, color=OI_BLUE, fontweight="bold",
                 arrowprops={"arrowstyle": "->", "color": OI_BLUE, "lw": 0.8})
     ax.annotate("ISIC19-c5 ($37.1$/cls, $+6.17$ pp)", xy=(37.1, 6.17), xytext=(62.0, 5.85),
@@ -307,10 +314,10 @@ def build_fig2_localization(runs: list[dict], out_dir: Path) -> None:
                     fmt=mk, color=col, markeredgecolor=OI_DARK, markeredgewidth=0.6, markersize=5.2,
                     elinewidth=1.2, capsize=2.2, zorder=6)
 
-    ax.text(5.25, 4.95, "RE Pooled\n[95% CI]", ha="center", va="center", fontsize=6.8, fontweight="bold", color=OI_BLUE)
+    ax.text(5.25, 4.95, "DL Pooled\n[95% CI]", ha="center", va="center", fontsize=6.8, fontweight="bold", color=OI_BLUE)
     ax.text(5.25, -2.75, "All CIs\ncross 0 pp", ha="center", va="center", fontsize=6.4, fontweight="bold", color=OI_GRAY)
     ax.set_xticks(x_pos)
-    ax.set_xticklabels([lbl for _, lbl in dev5] + ["Pooled\n($I^2>71\\%$)"], fontsize=7.4)
+    ax.set_xticklabels([lbl for _, lbl in dev5] + ["DL Pool\n($I^2>71\\%$)"], fontsize=7.4)
     ax.set_xlim(-0.55, 5.78)
     ax.set_ylim(-3.8, 5.75)
     ax.set_xlabel("Tier-1 Benchmark & Random-Effects Meta-Analysis")
@@ -352,11 +359,12 @@ def build_fig2_localization(runs: list[dict], out_dir: Path) -> None:
         ax.errorbar(x7 + dx, means, yerr=[mins, maxs], fmt=smk, color=scol, markeredgecolor=OI_DARK,
                     markeredgewidth=0.45, markersize=5.0, elinewidth=1.05, capsize=2.0, label=slbl, zorder=4)
 
+    isic_bal_diff = statistics.mean(100.0 * (by_key[("fedisic2019", s, "G_ccs_classwise")]["bal_val"] - by_key[("fedisic2019", s, "F_ccs_uniform")]["bal_val"]) for s in seeds)
     ax.annotate("Binary ($C=2$): $0.00$ pp\n(Lemma 1: exact twin)", xy=(0.0, 0.12), xytext=(-0.52, 2.85),
                 fontsize=6.3, fontweight="bold", color=OI_DARK,
                 bbox={"boxstyle": "round,pad=0.16", "fc": "#ECFDF5", "ec": OI_GREEN, "lw": 0.6},
                 arrowprops={"arrowstyle": "->", "color": OI_GREEN, "lw": 0.9})
-    ax.annotate("Missing classes:\n$+1.69$ pp BalAcc", xy=(2.95, 1.76), xytext=(1.56, 2.55),
+    ax.annotate(f"ISIC19 BalAcc:\n${isic_bal_diff:+.2f}$ pp", xy=(2.95, isic_bal_diff + 0.07), xytext=(1.56, 2.55),
                 fontsize=6.3, color=OI_GREEN, fontweight="bold",
                 arrowprops={"arrowstyle": "->", "color": OI_GREEN, "lw": 0.8})
 
@@ -364,9 +372,9 @@ def build_fig2_localization(runs: list[dict], out_dir: Path) -> None:
     ax.set_xticklabels([lbl for _, lbl in c_order], fontsize=7.2)
     ax.set_xlim(-0.62, 6.98)
     ax.set_ylim(-4.85, 4.35)
-    ax.set_xlabel("Benchmark & Class Count (Mean & 3-Seed Min\u2013Max)")
-    ax.set_ylabel("Class-Wise $-$ Uniform (CCS-C $-$ CCS-U, pp)")
-    ax.set_title("(d) Partial Head Shrinkage: Binary Identity & Multi-Class Effect", fontweight="bold")
+    ax.set_xlabel("Benchmark & Class Count (Mean & 3-Seed Min\u2013Max Range)")
+    ax.set_ylabel("Best-Round CCS-C $-$ CCS-U (pp)")
+    ax.set_title("(d) Best-Round Head Shrinkage: Binary Identity & Multi-Class Range", fontweight="bold")
     ax.grid(axis="y", zorder=1)
     ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.95, fontsize=6.9)
 
@@ -423,12 +431,12 @@ def build_fig3_rq3(runs: list[dict], out_dir: Path) -> None:
 
     legend_handles = [
         Line2D([0], [0], marker="o", color="none", markerfacecolor="white", markeredgecolor=OI_DARK, markeredgewidth=1.3, markersize=6.0,
-               label="Open: Zero trained head on VAL ($13$ drops, $2$ ties, $0/15$ improved)"),
+               label="Open: Zero head at selected Best checkpoint ($13$ drops, $2$ ties)"),
         Line2D([0], [0], marker="o", color="none", markerfacecolor=OI_DARK, markeredgecolor=OI_DARK, markersize=6.0,
-               label="Filled: Retrain without head (Last-20 VAL; $8/15 < 0$)"),
-        Line2D([0], [0], color=OI_VERMILION, lw=1.5, label=f"Red arrow: Strict sign reversal on VAL ({rev_cnt}/15 runs)"),
+               label="Filled: Train with $-$ without head (Rounds 81\u2013100; $8/15 < 0$)"),
+        Line2D([0], [0], color=OI_VERMILION, lw=1.5, label=f"Red arrow: Same-seed strict reversal ({rev_cnt}/15 pairs, not time)"),
     ]
-    ax.text(4.42, 1.50, "$\\uparrow$ Above $0$: Private head helps", ha="right", va="center",
+    ax.text(4.42, 1.50, "$\\uparrow$ Above $0$: Retaining head helps", ha="right", va="center",
             fontsize=6.6, color=OI_GREEN, fontweight="bold",
             bbox={"boxstyle": "round,pad=0.16", "fc": "#ECFDF5", "ec": OI_GREEN, "lw": 0.55})
     ax.text(-0.44, -1.43, "$\\downarrow$ Below $0$ (shaded): Retraining WITHOUT private head from scratch scores higher on VAL",
@@ -472,16 +480,16 @@ def build_fig3_rq3(runs: list[dict], out_dir: Path) -> None:
 
     ax.axhline(0.0, color=OI_DARK, lw=0.85, zorder=2)
     ax.bar(x - bw, inf_m, width=bw, yerr=inf_sd, capsize=2.0, color=OI_BLUE, edgecolor=OI_DARK, linewidth=0.4,
-           alpha=0.86, label="$\\Delta_{\\mathrm{inf}} > 0$: Drop when trained head is cut", error_kw={"lw": 0.8}, zorder=3)
+           alpha=0.86, label="Best decomp.: $\\Delta_{\\mathrm{inf}}$ (zeroing drop at selected Best)", error_kw={"lw": 0.8}, zorder=3)
     ax.bar(x, adp_m, width=bw, yerr=adp_sd, capsize=2.0, color=OI_ORANGE, edgecolor=OI_DARK, linewidth=0.4,
-           alpha=0.88, label="$\\Delta_{\\mathrm{adapt}} = \\mathrm{Acc}_{\\mathrm{off}} - \\mathrm{Acc}_{\\mathrm{no\\text{-}head}}$: Signed re-opt. gap", error_kw={"lw": 0.8}, zorder=3)
+           alpha=0.88, label="Best decomp.: $\\Delta_{\\mathrm{adapt}} = \\mathrm{Acc}_{\\mathrm{off}} - \\mathrm{Acc}_{\\mathrm{no\\text{-}head}}$", error_kw={"lw": 0.8}, zorder=3)
     ax.bar(x + bw, ret_m, width=bw, yerr=ret_sd, capsize=2.0, color=OI_PINK, edgecolor=OI_DARK, linewidth=0.4,
-           alpha=0.88, label="$\\Delta_{\\mathrm{ret}}^{\\mathrm{Best}} = \\Delta_{\\mathrm{inf}} + \\Delta_{\\mathrm{adapt}}$ (Best-round net value)", error_kw={"lw": 0.8}, zorder=3)
-    ax.scatter(x + bw, l20_m, color=OI_DARK, marker="D", s=26, zorder=6, label="$\\Delta_{\\mathrm{ret}}^{\\mathrm{L20}}$: Primary Last-20 net head value")
+           alpha=0.88, label="Best sum: $\\Delta_{\\mathrm{ret}}^{\\mathrm{Best}} = \\Delta_{\\mathrm{inf}} + \\Delta_{\\mathrm{adapt}}$", error_kw={"lw": 0.8}, zorder=3)
+    ax.scatter(x + bw, l20_m, color=OI_DARK, marker="D", s=26, zorder=6, label="Separate Last-20 contrast: $\\Delta_{\\mathrm{ret}}^{\\mathrm{L20}}$ (Rounds 81\u2013100)")
 
     ax.set_xticks(x)
     ax.set_xticklabels([lbl for _, lbl in dev5_table])
-    ax.set_ylim(-1.90, 1.72)
+    ax.set_ylim(-2.12, 1.72)
     ax.set_xlabel("Tier-1 Development Benchmark")
     ax.set_ylabel("Accuracy Difference (Mean $\\pm$ SD, pp)")
     ax.set_title("(b) Why Post-Hoc Cutting Misleads: Co-Adaptation Gap (Eq. 5)", fontweight="bold")
@@ -571,33 +579,36 @@ def build_fig4_regret_and_blind(runs: list[dict], manifest: dict, blind_report: 
         for m in m0
     }
     env = {d: max(pacs_mat[m][d] for m in m0) for d in pacs_doms}
+    pacs_max_reg = {m: max(env[d] - pacs_mat[m][d] for d in pacs_doms) for m in m0}
     show_arms = [
-        ("D_fedper", "Fixed-FedPer (max 2.20)", OI_GRAY, "o", -0.21),
-        ("G_ccs_classwise", "MacroBest: CCS-C (max 2.63)", OI_BLUE, "s", -0.07),
-        ("F_ccs_uniform", "WorstBest: CCS-U (max 2.59)", OI_ORANGE, "^", 0.07),
-        ("C_private_bn_mpcr", "Alg. 1: PBN+MP (max 1.64)", OI_GREEN, "D", 0.21),
+        ("D_fedper", f"Fixed-FedPer (max {pacs_max_reg['D_fedper']:.2f})", OI_GRAY, "o", -0.21),
+        ("G_ccs_classwise", f"MacroBest: CCS-C (max {pacs_max_reg['G_ccs_classwise']:.2f})", OI_BLUE, "s", -0.07),
+        ("F_ccs_uniform", f"WorstBest: CCS-U (max {pacs_max_reg['F_ccs_uniform']:.2f})", OI_ORANGE, "^", 0.07),
+        ("C_private_bn_mpcr", f"Alg. 1: PBN+MP (max {pacs_max_reg['C_private_bn_mpcr']:.2f})", OI_GREEN, "D", 0.21),
     ]
     xd = np.arange(len(pacs_doms))
     for d_idx in [1, 3]:
         ax_b.axvspan(d_idx - 0.48, d_idx + 0.48, color="#F8FAFC", zorder=0)
     ax_b.axhline(0.0, color=OI_DARK, lw=0.7)
-    ax_b.axhline(1.64, color=OI_GREEN, lw=0.95, ls="--", zorder=2)
-    ax_b.text(3.42, 1.72, "Alg. 1 caps worst loss at 1.64 pp", ha="right", va="bottom", fontsize=6.6, color=OI_GREEN, fontweight="bold")
+    alg1_cap = pacs_max_reg["C_private_bn_mpcr"]
+    macro_art_loss = env["art_painting"] - pacs_mat["G_ccs_classwise"]["art_painting"]
+    ax_b.axhline(alg1_cap, color=OI_GREEN, lw=0.95, ls="--", zorder=2)
+    ax_b.text(3.42, alg1_cap + 0.08, f"Alg. 1 global max regret: {alg1_cap:.2f} pp", ha="right", va="bottom", fontsize=6.5, color=OI_GREEN, fontweight="bold")
     for arm, lbl, col, mk, dx in show_arms:
         regs = [env[d] - pacs_mat[arm][d] for d in pacs_doms]
         for j, rv in enumerate(regs):
             ax_b.plot([xd[j] + dx, xd[j] + dx], [0.0, rv], color=col, lw=1.25, alpha=0.72, zorder=3)
         ax_b.scatter(xd + dx, regs, color=col, edgecolors=OI_DARK, linewidths=0.45, marker=mk, s=38, zorder=5, label=lbl)
-    ax_b.annotate("MacroBest sacrifices\nArt Painting ($2.63$ pp)", xy=(-0.07, 2.66), xytext=(0.35, 3.18),
+    ax_b.annotate(f"MacroBest shortfall on\nArt Painting (${macro_art_loss:.2f}$ pp)", xy=(-0.07, macro_art_loss + 0.03), xytext=(0.35, 3.18),
                   fontsize=6.5, fontweight="bold", color=OI_BLUE,
                   arrowprops={"arrowstyle": "->", "color": OI_BLUE, "lw": 0.85})
     ax_b.set_xticks(xd)
     ax_b.set_xticklabels(pacs_lbls, fontsize=7.6)
     ax_b.set_xlim(-0.5, 3.5)
     ax_b.set_ylim(-0.18, 3.95)
-    ax_b.set_xlabel("PACS Institution / Domain")
-    ax_b.set_ylabel("Site Loss vs. Site's Best Model (pp, $\\downarrow$)")
-    ax_b.set_title("(b) Where Rules Diverge (PACS): Each Site's Sacrifice", fontweight="bold")
+    ax_b.set_xlabel("PACS Site / Domain (Development VAL Only)")
+    ax_b.set_ylabel("Site Shortfall $u_k - a_{m,k}$ (pp, $\\downarrow$)")
+    ax_b.set_title("(b) Development-Only Divergence (PACS): Site Shortfalls", fontweight="bold")
     ax_b.grid(axis="y", zorder=1)
     ax_b.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.95, fontsize=6.4)
 
@@ -679,7 +690,7 @@ def build_fig4_regret_and_blind(runs: list[dict], manifest: dict, blind_report: 
     ax_c1.bar(xb, pbn_static_mac, width=bw_c, yerr=pbn_static_sd, capsize=2.0, color=OI_SKY, edgecolor=OI_DARK, linewidth=0.45,
               alpha=0.86, label="Static PBN", error_kw={"lw": 0.75})
     ax_c1.bar(xb + bw_c, alg1_mac, width=bw_c, yerr=alg1_sd, capsize=2.0, color=OI_GREEN, edgecolor=OI_DARK, linewidth=0.45,
-              alpha=0.90, label="Alg. 1 (CPARS)", error_kw={"lw": 0.75})
+              alpha=0.90, label="Common Choice (3 Rules)", error_kw={"lw": 0.75})
 
     for idx_b, (yv, (txt, is_sig)) in enumerate(zip([67.45, 79.25], mac_badges)):
         ax_c1.text(
@@ -691,14 +702,14 @@ def build_fig4_regret_and_blind(runs: list[dict], manifest: dict, blind_report: 
     ax_c1.set_xticks(xb)
     ax_c1.set_xticklabels([f"NICO++\n(Picked: {picked_short[0]})", f"Terra Inc.\n(Picked: {picked_short[1]})"], fontsize=7.1)
     ax_c1.set_ylim(60.0, 82.9)
-    ax_c1.set_ylabel("Held-Out TEST Macro Acc (%, $\\uparrow$)")
+    ax_c1.set_ylabel("Held-Out TEST Macro $\\pm$ SD (%, $\\uparrow$)")
     ax_c1.set_title("(c-i) Held-Out TEST Accuracy", fontweight="bold", fontsize=8.8)
     ax_c1.grid(axis="y", zorder=1)
-    ax_c1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=6.3)
+    ax_c1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=6.15)
 
     # Right subpanel (c2): Held-Out TEST Max Regret (pp, down)
     b1 = ax_c2.bar(xb - bw_c, fixed_reg, width=bw_c, color=OI_GRAY, edgecolor=OI_DARK, linewidth=0.45, alpha=0.86, label="Fixed-FedPer")
-    b2 = ax_c2.bar(xb, alg1_reg, width=bw_c, color=OI_GREEN, edgecolor=OI_DARK, linewidth=0.45, alpha=0.90, label="Alg. 1 (3 rules)")
+    b2 = ax_c2.bar(xb, alg1_reg, width=bw_c, color=OI_GREEN, edgecolor=OI_DARK, linewidth=0.45, alpha=0.90, label="Common Choice (3 Rules)")
     b3 = ax_c2.bar(xb + bw_c, orac_reg, width=bw_c, color=OI_PINK, edgecolor=OI_DARK, linewidth=0.45, alpha=0.84, label="Pool Oracle")
     for bar_grp in (b1, b2, b3):
         for bi in bar_grp:
@@ -729,6 +740,7 @@ def build_fig4_regret_and_blind(runs: list[dict], manifest: dict, blind_report: 
     raw_maxes = []
     fill_cols = [OI_SKY, OI_BLUE, OI_ORANGE, OI_VERMILION]
 
+    interior_sizes = []
     for ds in ["nicopp", "terraincognita"]:
         pool = manifest["blind_holdout_datasets"][ds]["algorithm1_selection"]["deduplicated_pool"]
         cand_v = manifest["blind_holdout_datasets"][ds]["algorithm1_selection"]["candidate_summaries"]
@@ -743,6 +755,11 @@ def build_fig4_regret_and_blind(runs: list[dict], manifest: dict, blind_report: 
             for i, m1 in enumerate(pool)
             for m2 in pool[i + 1:]
         ]
+        anc_v = float(np.mean(list(vs["D_fedper"].values())))
+        anc_t = float(np.mean(list(ts["D_fedper"].values())))
+        d_mac = max(abs((float(np.mean(list(vs[m].values()))) - anc_v) - (float(np.mean(list(ts[m].values()))) - anc_t)) for m in pool)
+        s_int = {"D_fedper"} | {m for m in pool if float(np.mean(list(ts[m].values()))) - anc_t >= d_mac}
+        interior_sizes.append(len(s_int))
         raw_maxes.extend([max(eps_raw), max(del_raw)])
         scaled_data.extend([np.array(eps_raw) * 4.0, np.array(del_raw) * 2.0])
 
@@ -779,21 +796,23 @@ def build_fig4_regret_and_blind(runs: list[dict], manifest: dict, blind_report: 
             zorder=5,
         )
 
-    # Downward bound-reduction annotations
-    ax_d.annotate("", xy=(1.11, 6.2), xytext=(0.11, 16.3),
+    # Downward bound-reduction annotations (computed dynamically from observed tables)
+    n_e4, n_d2 = 4.0 * raw_maxes[0], 2.0 * raw_maxes[1]
+    t_e4, t_d2 = 4.0 * raw_maxes[2], 2.0 * raw_maxes[3]
+    ax_d.annotate("", xy=(1.11, n_d2 + 0.2), xytext=(0.11, n_e4),
                   arrowprops={"arrowstyle": "->", "color": OI_BLUE, "lw": 1.1, "ls": "--"}, zorder=6)
-    ax_d.text(0.54, 17.6, "$16.3 \\to 6.0$ pp ($|\\mathcal{S}|=3$)", ha="center", fontsize=6.65, fontweight="bold", color=OI_BLUE)
+    ax_d.text(0.54, n_e4 + 1.3, f"${n_e4:.1f} \\to {n_d2:.1f}$ pp ($|\\mathcal{{S}}|={interior_sizes[0]}$)", ha="center", fontsize=6.65, fontweight="bold", color=OI_BLUE)
 
-    ax_d.annotate("", xy=(3.46, 12.3), xytext=(2.46, 23.5),
+    ax_d.annotate("", xy=(3.46, t_d2 + 0.2), xytext=(2.46, t_e4),
                   arrowprops={"arrowstyle": "->", "color": OI_VERMILION, "lw": 1.1, "ls": "--"}, zorder=6)
-    ax_d.text(2.86, 24.8, "$23.5 \\to 12.1$ pp ($|\\mathcal{S}|=1$)", ha="center", fontsize=6.65, fontweight="bold", color=OI_VERMILION)
+    ax_d.text(2.86, t_e4 + 1.3, f"${t_e4:.1f} \\to {t_d2:.1f}$ pp ($|\\mathcal{{S}}|={interior_sizes[1]}$)", ha="center", fontsize=6.65, fontweight="bold", color=OI_VERMILION)
 
     ax_d.set_xticks(positions)
     ax_d.set_xticklabels(["NICO++\nNaive ($4\\hat{\\epsilon}$)", "NICO++\nPaired ($2\\hat{\\delta}$)", "Terra\nNaive ($4\\hat{\\epsilon}$)", "Terra\nPaired ($2\\hat{\\delta}$)"], fontsize=7.0)
     ax_d.set_xlim(-0.48, 3.82)
     ax_d.set_ylim(-0.6, 27.8)
-    ax_d.set_ylabel("Post-Test Error Term (pp, $\\downarrow$)")
-    ax_d.set_title("(d) Post-Test Error Diagnostic ($4\\hat{\\epsilon}$ vs. $2\\hat{\\delta}$)", fontweight="bold", fontsize=8.8)
+    ax_d.set_ylabel("Post-Test Table Error (pp, $\\downarrow$)")
+    ax_d.set_title("(d) Post-Test Table Discrepancies ($4\\hat{\\epsilon}$ vs. $2\\hat{\\delta}$)", fontweight="bold", fontsize=8.8)
     ax_d.grid(axis="y", zorder=1)
 
     _save(fig, out_dir, "Fig4_Consortium_Regret_and_Blind_Confirmation")
@@ -812,11 +831,12 @@ def main() -> None:
     manifest = json.loads(args.manifest_json.read_text(encoding="utf-8"))
     blind_report = json.loads(args.blind_test_report.read_text(encoding="utf-8"))
 
-    build_fig1_framework(args.out_dir)
+    built_fig1 = build_fig1_framework(args.out_dir)
     build_fig2_localization(runs, args.out_dir)
     build_fig3_rq3(runs, args.out_dir)
     build_fig4_regret_and_blind(runs, manifest, blind_report, args.out_dir)
-    print(f"[FIGURES READY] Built flagship TikZ Fig1 + upgraded Fig2-Fig4 PDF+PNG in {args.out_dir}")
+    outputs = "Fig1 PDF and Fig2-Fig4 PDF+PNG" if built_fig1 else "Fig2-Fig4 PDF+PNG"
+    print(f"[FIGURES READY] {outputs} in {args.out_dir}")
 
 
 if __name__ == "__main__":

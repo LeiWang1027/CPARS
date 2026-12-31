@@ -1,0 +1,1456 @@
+{
+  "blind_holdout_datasets": {
+    "nicopp": {
+      "algorithm1_selection": {
+        "anchor_arm": "D_fedper",
+        "anchor_val_macro_acc": 0.63746755492904,
+        "candidate_arms_initial": [
+          "B_private_bn",
+          "C_private_bn_mpcr",
+          "D_fedper",
+          "E_fedper_mpcr",
+          "F_ccs_uniform",
+          "G_ccs_classwise",
+          "H_fedbn_fedprox"
+        ],
+        "candidate_summaries": {
+          "B_private_bn": {
+            "bottleneck_regret_silo": "outdoor",
+            "feasible_vs_anchor": true,
+            "macro_acc": 0.6546517179201711,
+            "max_regret": 0.009192645883293382,
+            "per_silo_acc": {
+              "autumn": 0.6557017543859649,
+              "dim": 0.6389776357827476,
+              "grass": 0.7125532612258276,
+              "outdoor": 0.6578737010391686,
+              "rock": 0.6279491833030852,
+              "water": 0.6348547717842323
+            },
+            "per_silo_regret": {
+              "autumn": 0.0,
+              "dim": 0.0,
+              "grass": 0.0,
+              "outdoor": 0.009192645883293382,
+              "rock": 0.007864488808227543,
+              "water": 0.0
+            },
+            "upload_bytes_per_round": 3828240,
+            "worst_silo_acc": 0.6279491833030852,
+            "worst_silo_id": "rock"
+          },
+          "C_private_bn_mpcr": {
+            "bottleneck_regret_silo": "autumn",
+            "feasible_vs_anchor": true,
+            "macro_acc": 0.6486490590736296,
+            "max_regret": 0.030701754385964897,
+            "per_silo_acc": {
+              "autumn": 0.625,
+              "dim": 0.6261980830670927,
+              "grass": 0.7109144542772862,
+              "outdoor": 0.667066346922462,
+              "rock": 0.6358136721113128,
+              "water": 0.6269017980636238
+            },
+            "per_silo_regret": {
+              "autumn": 0.030701754385964897,
+              "dim": 0.012779552715654896,
+              "grass": 0.0016388069485414603,
+              "outdoor": 0.0,
+              "rock": 0.0,
+              "water": 0.007952973720608547
+            },
+            "upload_bytes_per_round": 3828240,
+            "worst_silo_acc": 0.625,
+            "worst_silo_id": "autumn"
+          },
+          "D_fedper": {
+            "bottleneck_regret_silo": "rock",
+            "feasible_vs_anchor": true,
+            "macro_acc": 0.63746755492904,
+            "max_regret": 0.029643073200241954,
+            "per_silo_acc": {
+              "autumn": 0.6264619883040936,
+              "dim": 0.6219382321618743,
+              "grass": 0.6958374303507047,
+              "outdoor": 0.6398880895283773,
+              "rock": 0.6061705989110708,
+              "water": 0.634508990318119
+            },
+            "per_silo_regret": {
+              "autumn": 0.029239766081871288,
+              "dim": 0.017039403620873306,
+              "grass": 0.01671583087512296,
+              "outdoor": 0.02717825739408475,
+              "rock": 0.029643073200241954,
+              "water": 0.00034578146611330407
+            },
+            "upload_bytes_per_round": 3781920,
+            "worst_silo_acc": 0.6061705989110708,
+            "worst_silo_id": "rock"
+          },
+          "E_fedper_mpcr": {
+            "bottleneck_regret_silo": "outdoor",
+            "feasible_vs_anchor": true,
+            "macro_acc": 0.6423092379714682,
+            "max_regret": 0.021982414068745015,
+            "per_silo_acc": {
+              "autumn": 0.64546783625731,
+              "dim": 0.6261980830670927,
+              "grass": 0.6945263847918716,
+              "outdoor": 0.645083932853717,
+              "rock": 0.6146400483968543,
+              "water": 0.627939142461964
+            },
+            "per_silo_regret": {
+              "autumn": 0.010233918128654929,
+              "dim": 0.012779552715654896,
+              "grass": 0.018026876433956063,
+              "outdoor": 0.021982414068745015,
+              "rock": 0.021173623714458523,
+              "water": 0.006915629322268302
+            },
+            "upload_bytes_per_round": 3781920,
+            "worst_silo_acc": 0.6146400483968543,
+            "worst_silo_id": "rock"
+          },
+          "F_ccs_uniform": {
+            "bottleneck_regret_silo": "grass",
+            "feasible_vs_anchor": true,
+            "macro_acc": 0.6433686040160831,
+            "max_regret": 0.021632251720747342,
+            "per_silo_acc": {
+              "autumn": 0.6396198830409356,
+              "dim": 0.6363152289669861,
+              "grass": 0.6909210095050803,
+              "outdoor": 0.6494804156674661,
+              "rock": 0.617664851784634,
+              "water": 0.626210235131397
+            },
+            "per_silo_regret": {
+              "autumn": 0.016081871345029253,
+              "dim": 0.0026624068157614644,
+              "grass": 0.021632251720747342,
+              "outdoor": 0.017585931254995968,
+              "rock": 0.01814882032667875,
+              "water": 0.008644536652835377
+            },
+            "upload_bytes_per_round": 3828240,
+            "worst_silo_acc": 0.617664851784634,
+            "worst_silo_id": "rock"
+          },
+          "G_ccs_classwise": {
+            "bottleneck_regret_silo": "outdoor",
+            "feasible_vs_anchor": true,
+            "macro_acc": 0.6409899411552912,
+            "max_regret": 0.026378896882493952,
+            "per_silo_acc": {
+              "autumn": 0.6396198830409356,
+              "dim": 0.6320553780617678,
+              "grass": 0.6958374303507047,
+              "outdoor": 0.6406874500399681,
+              "rock": 0.6098003629764065,
+              "water": 0.627939142461964
+            },
+            "per_silo_regret": {
+              "autumn": 0.016081871345029253,
+              "dim": 0.006922257720979763,
+              "grass": 0.01671583087512296,
+              "outdoor": 0.026378896882493952,
+              "rock": 0.026013309134906293,
+              "water": 0.006915629322268302
+            },
+            "upload_bytes_per_round": 3828240,
+            "worst_silo_acc": 0.6098003629764065,
+            "worst_silo_id": "rock"
+          },
+          "H_fedbn_fedprox": {
+            "bottleneck_regret_silo": "autumn",
+            "feasible_vs_anchor": false,
+            "macro_acc": 0.6215047072335925,
+            "max_regret": 0.04459064327485385,
+            "per_silo_acc": {
+              "autumn": 0.611111111111111,
+              "dim": 0.6027689030883919,
+              "grass": 0.6748607014093739,
+              "outdoor": 0.6366906474820144,
+              "rock": 0.5970961887477314,
+              "water": 0.6065006915629322
+            },
+            "per_silo_regret": {
+              "autumn": 0.04459064327485385,
+              "dim": 0.03620873269435565,
+              "grass": 0.0376925598164537,
+              "outdoor": 0.0303756994404476,
+              "rock": 0.038717483363581384,
+              "water": 0.02835408022130015
+            },
+            "upload_bytes_per_round": 3828240,
+            "worst_silo_acc": 0.5970961887477314,
+            "worst_silo_id": "rock"
+          }
+        },
+        "deduplicated_pool": [
+          "B_private_bn",
+          "C_private_bn_mpcr",
+          "D_fedper",
+          "E_fedper_mpcr",
+          "F_ccs_uniform",
+          "G_ccs_classwise",
+          "H_fedbn_fedprox"
+        ],
+        "excluded_algebraically_equivalent_arms": [],
+        "feasible_pool": [
+          "B_private_bn",
+          "C_private_bn_mpcr",
+          "D_fedper",
+          "E_fedper_mpcr",
+          "F_ccs_uniform",
+          "G_ccs_classwise"
+        ],
+        "matches_fixed_fedper": false,
+        "matches_val_macro_best": true,
+        "matches_val_worst_silo_best": true,
+        "selected_by_rule": {
+          "algorithm1_minimax_regret_ours": "B_private_bn",
+          "fixed_anchor_fedper": "D_fedper",
+          "val_macro_best": "B_private_bn",
+          "val_worst_silo_best": "B_private_bn"
+        },
+        "silo_best_envelope": {
+          "autumn": 0.6557017543859649,
+          "dim": 0.6389776357827476,
+          "grass": 0.7125532612258276,
+          "outdoor": 0.667066346922462,
+          "rock": 0.6358136721113128,
+          "water": 0.6348547717842323
+        },
+        "total_selection_candidates_trained": 7
+      },
+      "dataset": "nicopp",
+      "equivalence_audit": {
+        "deduplicate_arm_if_equivalent": null,
+        "f_and_g_algebraically_equivalent": false,
+        "is_binary_c2_identity": false,
+        "max_operator_frob_diff": 0.0002752432125979356,
+        "max_proposition1_proof_error": 1.6263032587282567e-19,
+        "max_relative_operator_diff": 1.8754355309733433,
+        "min_relative_operator_diff": 0.3836286904489802,
+        "num_classes": 60,
+        "per_client": {
+          "client_00": {
+            "alpha_bar": 1.9106822661289306e-05,
+            "alpha_max": 0.00021194765648324676,
+            "alpha_min": 3.7422456389268888e-06,
+            "class_counts": [
+              145,
+              88,
+              161,
+              121,
+              91,
+              96,
+              24,
+              167,
+              91,
+              6,
+              2,
+              121,
+              129,
+              133,
+              49,
+              159,
+              118,
+              172,
+              3,
+              99,
+              82,
+              83,
+              96,
+              83,
+              160,
+              35,
+              184,
+              120,
+              226,
+              26,
+              69,
+              91,
+              145,
+              112,
+              159,
+              98,
+              88,
+              33,
+              216,
+              169,
+              169,
+              68,
+              150,
+              39,
+              190,
+              101,
+              120,
+              63,
+              162,
+              12,
+              142,
+              68,
+              25,
+              192,
+              54,
+              93,
+              12,
+              188,
+              97,
+              168
+            ],
+            "frob_closed_form": 0.00027524321259793545,
+            "frob_dense_matrix": 0.0002752432125979356,
+            "num_steps_per_round": 250,
+            "relative_operator_diff": 1.8754355309733433,
+            "theorem_abs_error": 1.6263032587282567e-19
+          },
+          "client_01": {
+            "alpha_bar": 5.8846204584276735e-06,
+            "alpha_max": 5.607854637368348e-05,
+            "alpha_min": 2.1030638881480712e-06,
+            "class_counts": [
+              216,
+              152,
+              94,
+              232,
+              110,
+              136,
+              81,
+              122,
+              205,
+              124,
+              103,
+              104,
+              180,
+              201,
+              204,
+              188,
+              292,
+              60,
+              9,
+              132,
+              160,
+              93,
+              158,
+              42,
+              112,
+              131,
+              242,
+              136,
+              222,
+              67,
+              250,
+              132,
+              93,
+              136,
+              177,
+              175,
+              194,
+              220,
+              119,
+              166,
+              211,
+              209,
+              264,
+              80,
+              77,
+              117,
+              76,
+              59,
+              220,
+              35,
+              101,
+              122,
+              103,
+              200,
+              176,
+              118,
+              87,
+              211,
+              131,
+              172
+            ],
+            "frob_closed_form": 5.382842567664272e-05,
+            "frob_dense_matrix": 5.3828425676642725e-05,
+            "num_steps_per_round": 345,
+            "relative_operator_diff": 1.1908778430421971,
+            "theorem_abs_error": 6.776263578034403e-21
+          },
+          "client_02": {
+            "alpha_bar": 1.7942694114407113e-06,
+            "alpha_max": 4.820546154471472e-06,
+            "alpha_min": 6.348922225729581e-07,
+            "class_counts": [
+              230,
+              291,
+              146,
+              251,
+              206,
+              203,
+              210,
+              164,
+              322,
+              77,
+              86,
+              134,
+              160,
+              252,
+              225,
+              598,
+              415,
+              197,
+              140,
+              268,
+              199,
+              320,
+              191,
+              254,
+              188,
+              185,
+              253,
+              247,
+              352,
+              176,
+              303,
+              202,
+              284,
+              226,
+              324,
+              230,
+              302,
+              227,
+              160,
+              245,
+              145,
+              223,
+              264,
+              170,
+              300,
+              465,
+              157,
+              214,
+              318,
+              170,
+              254,
+              161,
+              204,
+              279,
+              245,
+              230,
+              201,
+              303,
+              266,
+              215
+            ],
+            "frob_closed_form": 5.287187821434734e-06,
+            "frob_dense_matrix": 5.287187821434733e-06,
+            "num_steps_per_round": 560,
+            "relative_operator_diff": 0.3836286904489802,
+            "theorem_abs_error": 1.6940658945086007e-21
+          },
+          "client_03": {
+            "alpha_bar": 2.796960201034704e-06,
+            "alpha_max": 1.3629500625333968e-05,
+            "alpha_min": 1.418134515707159e-06,
+            "class_counts": [
+              285,
+              242,
+              192,
+              173,
+              258,
+              98,
+              186,
+              216,
+              203,
+              206,
+              259,
+              133,
+              259,
+              149,
+              147,
+              183,
+              142,
+              183,
+              32,
+              247,
+              244,
+              119,
+              251,
+              247,
+              286,
+              172,
+              244,
+              206,
+              323,
+              233,
+              203,
+              162,
+              115,
+              258,
+              178,
+              285,
+              152,
+              141,
+              167,
+              139,
+              259,
+              325,
+              287,
+              147,
+              183,
+              83,
+              154,
+              158,
+              266,
+              101,
+              69,
+              188,
+              239,
+              190,
+              139,
+              169,
+              91,
+              279,
+              168,
+              271
+            ],
+            "frob_closed_form": 1.3222447660228922e-05,
+            "frob_dense_matrix": 1.322244766022892e-05,
+            "num_steps_per_round": 460,
+            "relative_operator_diff": 0.6154596196075037,
+            "theorem_abs_error": 1.6940658945086007e-21
+          },
+          "client_04": {
+            "alpha_bar": 7.081783560364263e-06,
+            "alpha_max": 2.409674803860451e-05,
+            "alpha_min": 2.8314862301481725e-06,
+            "class_counts": [
+              204,
+              216,
+              139,
+              160,
+              139,
+              37,
+              179,
+              186,
+              175,
+              63,
+              84,
+              27,
+              180,
+              82,
+              96,
+              104,
+              212,
+              61,
+              32,
+              67,
+              180,
+              87,
+              188,
+              245,
+              44,
+              71,
+              197,
+              143,
+              168,
+              108,
+              90,
+              72,
+              111,
+              132,
+              133,
+              161,
+              100,
+              147,
+              88,
+              157,
+              152,
+              155,
+              227,
+              49,
+              161,
+              141,
+              80,
+              160,
+              120,
+              36,
+              171,
+              41,
+              78,
+              182,
+              82,
+              233,
+              131,
+              229,
+              181,
+              75
+            ],
+            "frob_closed_form": 3.5345587947278694e-05,
+            "frob_dense_matrix": 3.5345587947278694e-05,
+            "num_steps_per_round": 305,
+            "relative_operator_diff": 0.6497803220911281,
+            "theorem_abs_error": 0.0
+          },
+          "client_05": {
+            "alpha_bar": 2.2055865813478773e-06,
+            "alpha_max": 6.4472437760754175e-06,
+            "alpha_min": 6.596290361704504e-07,
+            "class_counts": [
+              218,
+              246,
+              349,
+              316,
+              260,
+              70,
+              289,
+              203,
+              175,
+              242,
+              377,
+              108,
+              354,
+              156,
+              140,
+              277,
+              412,
+              150,
+              181,
+              198,
+              183,
+              106,
+              307,
+              255,
+              202,
+              165,
+              272,
+              207,
+              614,
+              251,
+              273,
+              208,
+              130,
+              240,
+              455,
+              309,
+              259,
+              212,
+              150,
+              187,
+              278,
+              177,
+              227,
+              100,
+              147,
+              382,
+              91,
+              61,
+              223,
+              254,
+              207,
+              98,
+              167,
+              302,
+              178,
+              170,
+              129,
+              206,
+              78,
+              252
+            ],
+            "frob_closed_form": 8.663866609227055e-06,
+            "frob_dense_matrix": 8.663866609227055e-06,
+            "num_steps_per_round": 525,
+            "relative_operator_diff": 0.5114010795482296,
+            "theorem_abs_error": 0.0
+          }
+        }
+      },
+      "locked_checkpoints": {
+        "A_shared_bn": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/067_nicopp_seed45_A_shared_bn/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "f0c12b4cdcd75e681307fce1052c7809d2f6401e7f1bfb6111ed684256660f95",
+            "model_select_val_macro_acc": 0.616809807074788,
+            "round_select_val_macro_acc": 0.6181573017877071,
+            "run_id": "067_nicopp_seed45_A_shared_bn",
+            "selected_round": 98
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/075_nicopp_seed46_A_shared_bn/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "11775de12cc79f5d29291092d8f1d8c789ebc5abc02c62722542821e7f9fd6fc",
+            "model_select_val_macro_acc": 0.617046938266513,
+            "round_select_val_macro_acc": 0.6195149313225323,
+            "run_id": "075_nicopp_seed46_A_shared_bn",
+            "selected_round": 92
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/083_nicopp_seed47_A_shared_bn/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "a303e0a28e0b2c73b16f88f7874b08e4efa50a4887b41af20233f94d423d350e",
+            "model_select_val_macro_acc": 0.6134131226049166,
+            "round_select_val_macro_acc": 0.6123623226957123,
+            "run_id": "083_nicopp_seed47_A_shared_bn",
+            "selected_round": 93
+          }
+        },
+        "B_private_bn": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/068_nicopp_seed45_B_private_bn/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "909dfd36483dd9596a74b784a5f6eee611542af24637efc637cccc34b8dcd95b",
+            "model_select_val_macro_acc": 0.6488650105780944,
+            "round_select_val_macro_acc": 0.6465914032695773,
+            "run_id": "068_nicopp_seed45_B_private_bn",
+            "selected_round": 99
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/076_nicopp_seed46_B_private_bn/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "667e86bd99b22517dfc8705a29b1c34429b5737ab343378db524c473973b9a60",
+            "model_select_val_macro_acc": 0.663825107088665,
+            "round_select_val_macro_acc": 0.6507559439800719,
+            "run_id": "076_nicopp_seed46_B_private_bn",
+            "selected_round": 97
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/084_nicopp_seed47_B_private_bn/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "0a621b63af7c6e6e000432d5e17f78a3009439e1554ecb3c07fc710fbdd8cddc",
+            "model_select_val_macro_acc": 0.6512650360937536,
+            "round_select_val_macro_acc": 0.6537584764985845,
+            "run_id": "084_nicopp_seed47_B_private_bn",
+            "selected_round": 96
+          }
+        },
+        "C_private_bn_mpcr": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/069_nicopp_seed45_C_private_bn_mpcr/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "5f39f1d42f040f18bd76bd0d6001220cd78c143b530a6c0c3067804263eb1d82",
+            "model_select_val_macro_acc": 0.6490201656944597,
+            "round_select_val_macro_acc": 0.6587932863811662,
+            "run_id": "069_nicopp_seed45_C_private_bn_mpcr",
+            "selected_round": 98
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/077_nicopp_seed46_C_private_bn_mpcr/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "490f2f983fef1262d2b642781c44605e753806c20057bfd9773c0192ea6d709e",
+            "model_select_val_macro_acc": 0.6491081760942753,
+            "round_select_val_macro_acc": 0.6488729898133784,
+            "run_id": "077_nicopp_seed46_C_private_bn_mpcr",
+            "selected_round": 100
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/085_nicopp_seed47_C_private_bn_mpcr/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "68d69d585bfee59204d34cfef61b5b597b59f2a75ea256e4ec58fe25ca157db7",
+            "model_select_val_macro_acc": 0.6478188354321537,
+            "round_select_val_macro_acc": 0.659622506628141,
+            "run_id": "085_nicopp_seed47_C_private_bn_mpcr",
+            "selected_round": 97
+          }
+        },
+        "D_fedper": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/070_nicopp_seed45_D_fedper/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "153404f1f381e452d45f059d86335e412cc51c837b4363de692a633aead75e6d",
+            "model_select_val_macro_acc": 0.6344267949819357,
+            "round_select_val_macro_acc": 0.6412920113050624,
+            "run_id": "070_nicopp_seed45_D_fedper",
+            "selected_round": 96
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/078_nicopp_seed46_D_fedper/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "3d98b199637c1a1390a7474fae88accb1f485e7116d792e2f88c9e40599f738f",
+            "model_select_val_macro_acc": 0.6394329457061844,
+            "round_select_val_macro_acc": 0.642190963744388,
+            "run_id": "078_nicopp_seed46_D_fedper",
+            "selected_round": 94
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/086_nicopp_seed47_D_fedper/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "93ea745ea5adbc7359c12ee44c4f5315e06b41e8e7f69450f9f2452a3395d5b4",
+            "model_select_val_macro_acc": 0.6385429240989997,
+            "round_select_val_macro_acc": 0.6471632942640488,
+            "run_id": "086_nicopp_seed47_D_fedper",
+            "selected_round": 99
+          }
+        },
+        "E_fedper_mpcr": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/071_nicopp_seed45_E_fedper_mpcr/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "6606029d6f1bc1ef876ad10bbe5e7912576a06c42ec181b6031a5f4c11ba01ed",
+            "model_select_val_macro_acc": 0.6373310581450163,
+            "round_select_val_macro_acc": 0.6293844717939822,
+            "run_id": "071_nicopp_seed45_E_fedper_mpcr",
+            "selected_round": 100
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/079_nicopp_seed46_E_fedper_mpcr/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "f14059bf47e1665ebec4d7e3f0a69456820c90b713c9c0c14c3703dc99bd1f25",
+            "model_select_val_macro_acc": 0.6398186365715403,
+            "round_select_val_macro_acc": 0.6407165044515513,
+            "run_id": "079_nicopp_seed46_E_fedper_mpcr",
+            "selected_round": 100
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/087_nicopp_seed47_E_fedper_mpcr/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "473fd0129c941b6721948fbbe1acd33b318cbb592539e6ded83d487cbc721729",
+            "model_select_val_macro_acc": 0.6497780191978481,
+            "round_select_val_macro_acc": 0.6414346999164683,
+            "run_id": "087_nicopp_seed47_E_fedper_mpcr",
+            "selected_round": 100
+          }
+        },
+        "F_ccs_uniform": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/072_nicopp_seed45_F_ccs_uniform/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "da10c3f421bf0b2b5e1df8adda83a00439a94699237f31137e179391d6a9e5ba",
+            "model_select_val_macro_acc": 0.6319006307848478,
+            "round_select_val_macro_acc": 0.6591141444672135,
+            "run_id": "072_nicopp_seed45_F_ccs_uniform",
+            "selected_round": 100
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/080_nicopp_seed46_F_ccs_uniform/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "da34fe00794980acbd221d82be7fda6039ede72d84d07e5e3cde2005f30969b3",
+            "model_select_val_macro_acc": 0.6476310121392487,
+            "round_select_val_macro_acc": 0.6413846411434866,
+            "run_id": "080_nicopp_seed46_F_ccs_uniform",
+            "selected_round": 96
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/088_nicopp_seed47_F_ccs_uniform/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "e72e09873248cd82e39df450a579f134e78d5b82bc3818ccb099fbd3d3f90932",
+            "model_select_val_macro_acc": 0.6505741691241531,
+            "round_select_val_macro_acc": 0.65027480774141,
+            "run_id": "088_nicopp_seed47_F_ccs_uniform",
+            "selected_round": 96
+          }
+        },
+        "G_ccs_classwise": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/073_nicopp_seed45_G_ccs_classwise/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "31bc0b9e47c8bf6727f05c21f3c29346a119b2c894e0e1698b8b1c324edf091d",
+            "model_select_val_macro_acc": 0.6304764745878941,
+            "round_select_val_macro_acc": 0.6462091990868762,
+            "run_id": "073_nicopp_seed45_G_ccs_classwise",
+            "selected_round": 99
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/081_nicopp_seed46_G_ccs_classwise/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "ed624112254f57e116e6b98b2800e2b83df64f9ffb70f109639588f6311ab3b6",
+            "model_select_val_macro_acc": 0.6469773033677676,
+            "round_select_val_macro_acc": 0.6391213033452806,
+            "run_id": "081_nicopp_seed46_G_ccs_classwise",
+            "selected_round": 100
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/089_nicopp_seed47_G_ccs_classwise/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "9e1dee902a6c07062284f7c3adf9a7b683bcebeb630651dc0cf32786256cbb9a",
+            "model_select_val_macro_acc": 0.6455160455102117,
+            "round_select_val_macro_acc": 0.6465592301021107,
+            "run_id": "089_nicopp_seed47_G_ccs_classwise",
+            "selected_round": 98
+          }
+        },
+        "H_fedbn_fedprox": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/074_nicopp_seed45_H_fedbn_fedprox/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "8f227fd3e590e8901d3f6691967b157be2caf0ba8957fc6f88bb8396acc9bf2e",
+            "model_select_val_macro_acc": 0.6242442002272431,
+            "round_select_val_macro_acc": 0.6174621221367059,
+            "run_id": "074_nicopp_seed45_H_fedbn_fedprox",
+            "selected_round": 100
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/082_nicopp_seed46_H_fedbn_fedprox/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "42d79e9a709c220687ca45b0c3c5f8e35f227a1eff30c7470cdb1cd42bbe24a8",
+            "model_select_val_macro_acc": 0.614052723002682,
+            "round_select_val_macro_acc": 0.6281002459334769,
+            "run_id": "082_nicopp_seed46_H_fedbn_fedprox",
+            "selected_round": 100
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_20261220/runs/090_nicopp_seed47_H_fedbn_fedprox/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "773f38951a97f1d29091d6d084ff03ed28533dd6be52c0f536fb25529ceedb5a",
+            "model_select_val_macro_acc": 0.6262171984708523,
+            "round_select_val_macro_acc": 0.6182953266033199,
+            "run_id": "090_nicopp_seed47_H_fedbn_fedprox",
+            "selected_round": 100
+          }
+        }
+      },
+      "num_classes": 60,
+      "secondary_sensitivity_selections": {
+        "b_anchor_minimax_regret": {
+          "chosen_arm": "B_private_bn",
+          "feasible_pool": [
+            "B_private_bn"
+          ]
+        },
+        "unconstrained_minimax_regret": {
+          "chosen_arm": "B_private_bn",
+          "feasible_pool": [
+            "B_private_bn",
+            "C_private_bn_mpcr",
+            "D_fedper",
+            "E_fedper_mpcr",
+            "F_ccs_uniform",
+            "G_ccs_classwise",
+            "H_fedbn_fedprox"
+          ]
+        }
+      },
+      "seeds": [
+        45,
+        46,
+        47
+      ]
+    },
+    "terraincognita": {
+      "algorithm1_selection": {
+        "anchor_arm": "D_fedper",
+        "anchor_val_macro_acc": 0.7745066812139982,
+        "candidate_arms_initial": [
+          "B_private_bn",
+          "C_private_bn_mpcr",
+          "D_fedper",
+          "E_fedper_mpcr",
+          "F_ccs_uniform",
+          "G_ccs_classwise",
+          "H_fedbn_fedprox"
+        ],
+        "candidate_summaries": {
+          "B_private_bn": {
+            "bottleneck_regret_silo": "location_46",
+            "feasible_vs_anchor": true,
+            "macro_acc": 0.7768739326230616,
+            "max_regret": 0.017316017316017285,
+            "per_silo_acc": {
+              "location_100": 0.8739837398373983,
+              "location_38": 0.817687074829932,
+              "location_43": 0.6885521885521886,
+              "location_46": 0.7272727272727273
+            },
+            "per_silo_regret": {
+              "location_100": 0.006775067750677599,
+              "location_38": 0.01292517006802718,
+              "location_43": 0.008417508417508435,
+              "location_46": 0.017316017316017285
+            },
+            "upload_bytes_per_round": 3789640,
+            "worst_silo_acc": 0.6885521885521886,
+            "worst_silo_id": "location_43"
+          },
+          "C_private_bn_mpcr": {
+            "bottleneck_regret_silo": "location_43",
+            "feasible_vs_anchor": false,
+            "macro_acc": 0.7703030177333313,
+            "max_regret": 0.04040404040404044,
+            "per_silo_acc": {
+              "location_100": 0.8631436314363143,
+              "location_38": 0.8244897959183674,
+              "location_43": 0.6565656565656566,
+              "location_46": 0.737012987012987
+            },
+            "per_silo_regret": {
+              "location_100": 0.017615176151761558,
+              "location_38": 0.006122448979591799,
+              "location_43": 0.04040404040404044,
+              "location_46": 0.007575757575757569
+            },
+            "upload_bytes_per_round": 3789640,
+            "worst_silo_acc": 0.6565656565656566,
+            "worst_silo_id": "location_43"
+          },
+          "D_fedper": {
+            "bottleneck_regret_silo": "location_43",
+            "feasible_vs_anchor": true,
+            "macro_acc": 0.7745066812139982,
+            "max_regret": 0.043771043771043794,
+            "per_silo_acc": {
+              "location_100": 0.8807588075880759,
+              "location_38": 0.8238095238095238,
+              "location_43": 0.6531986531986532,
+              "location_46": 0.7402597402597403
+            },
+            "per_silo_regret": {
+              "location_100": 0.0,
+              "location_38": 0.006802721088435382,
+              "location_43": 0.043771043771043794,
+              "location_46": 0.0043290043290042934
+            },
+            "upload_bytes_per_round": 3781920,
+            "worst_silo_acc": 0.6531986531986532,
+            "worst_silo_id": "location_43"
+          },
+          "E_fedper_mpcr": {
+            "bottleneck_regret_silo": "location_100",
+            "feasible_vs_anchor": true,
+            "macro_acc": 0.7868773599609837,
+            "max_regret": 0.005420054200542035,
+            "per_silo_acc": {
+              "location_100": 0.8753387533875339,
+              "location_38": 0.8306122448979592,
+              "location_43": 0.696969696969697,
+              "location_46": 0.7445887445887446
+            },
+            "per_silo_regret": {
+              "location_100": 0.005420054200542035,
+              "location_38": 0.0,
+              "location_43": 0.0,
+              "location_46": 0.0
+            },
+            "upload_bytes_per_round": 3781920,
+            "worst_silo_acc": 0.696969696969697,
+            "worst_silo_id": "location_43"
+          },
+          "F_ccs_uniform": {
+            "bottleneck_regret_silo": "location_46",
+            "feasible_vs_anchor": true,
+            "macro_acc": 0.7768234443321551,
+            "max_regret": 0.021645021645021578,
+            "per_silo_acc": {
+              "location_100": 0.8712737127371274,
+              "location_38": 0.827891156462585,
+              "location_43": 0.6851851851851852,
+              "location_46": 0.722943722943723
+            },
+            "per_silo_regret": {
+              "location_100": 0.009485094850948506,
+              "location_38": 0.0027210884353741083,
+              "location_43": 0.011784511784511786,
+              "location_46": 0.021645021645021578
+            },
+            "upload_bytes_per_round": 3789640,
+            "worst_silo_acc": 0.6851851851851852,
+            "worst_silo_id": "location_43"
+          },
+          "G_ccs_classwise": {
+            "bottleneck_regret_silo": "location_43",
+            "feasible_vs_anchor": false,
+            "macro_acc": 0.7735998402810249,
+            "max_regret": 0.023569023569023573,
+            "per_silo_acc": {
+              "location_100": 0.8780487804878049,
+              "location_38": 0.8210884353741497,
+              "location_43": 0.6734006734006734,
+              "location_46": 0.7218614718614719
+            },
+            "per_silo_regret": {
+              "location_100": 0.0027100271002710175,
+              "location_38": 0.00952380952380949,
+              "location_43": 0.023569023569023573,
+              "location_46": 0.022727272727272707
+            },
+            "upload_bytes_per_round": 3789640,
+            "worst_silo_acc": 0.6734006734006734,
+            "worst_silo_id": "location_43"
+          },
+          "H_fedbn_fedprox": {
+            "bottleneck_regret_silo": "location_38",
+            "feasible_vs_anchor": false,
+            "macro_acc": 0.766173138385682,
+            "max_regret": 0.03673469387755102,
+            "per_silo_acc": {
+              "location_100": 0.8590785907859079,
+              "location_38": 0.7938775510204081,
+              "location_43": 0.6801346801346801,
+              "location_46": 0.7316017316017316
+            },
+            "per_silo_regret": {
+              "location_100": 0.02168021680216803,
+              "location_38": 0.03673469387755102,
+              "location_43": 0.01683501683501687,
+              "location_46": 0.012987012987012991
+            },
+            "upload_bytes_per_round": 3789640,
+            "worst_silo_acc": 0.6801346801346801,
+            "worst_silo_id": "location_43"
+          }
+        },
+        "deduplicated_pool": [
+          "B_private_bn",
+          "C_private_bn_mpcr",
+          "D_fedper",
+          "E_fedper_mpcr",
+          "F_ccs_uniform",
+          "G_ccs_classwise",
+          "H_fedbn_fedprox"
+        ],
+        "excluded_algebraically_equivalent_arms": [],
+        "feasible_pool": [
+          "B_private_bn",
+          "D_fedper",
+          "E_fedper_mpcr",
+          "F_ccs_uniform"
+        ],
+        "matches_fixed_fedper": false,
+        "matches_val_macro_best": true,
+        "matches_val_worst_silo_best": true,
+        "selected_by_rule": {
+          "algorithm1_minimax_regret_ours": "E_fedper_mpcr",
+          "fixed_anchor_fedper": "D_fedper",
+          "val_macro_best": "E_fedper_mpcr",
+          "val_worst_silo_best": "E_fedper_mpcr"
+        },
+        "silo_best_envelope": {
+          "location_100": 0.8807588075880759,
+          "location_38": 0.8306122448979592,
+          "location_43": 0.696969696969697,
+          "location_46": 0.7445887445887446
+        },
+        "total_selection_candidates_trained": 7
+      },
+      "dataset": "terraincognita",
+      "equivalence_audit": {
+        "deduplicate_arm_if_equivalent": null,
+        "f_and_g_algebraically_equivalent": false,
+        "is_binary_c2_identity": false,
+        "max_operator_frob_diff": 0.0008741925566133475,
+        "max_proposition1_proof_error": 2.168404344971009e-19,
+        "max_relative_operator_diff": 1.3470453211936722,
+        "min_relative_operator_diff": 1.1938153147322712,
+        "num_classes": 10,
+        "per_client": {
+          "client_00": {
+            "alpha_bar": 0.00013459634455769142,
+            "alpha_max": 0.0006256037145362381,
+            "alpha_min": 5.267007883391628e-06,
+            "class_counts": [
+              37,
+              39,
+              159,
+              3,
+              270,
+              128,
+              694,
+              62,
+              1788,
+              231
+            ],
+            "frob_closed_form": 0.0004968744300703625,
+            "frob_dense_matrix": 0.0004968744300703627,
+            "num_steps_per_round": 135,
+            "relative_operator_diff": 1.2305297782620184,
+            "theorem_abs_error": 2.168404344971009e-19
+          },
+          "client_01": {
+            "alpha_bar": 8.293136287398361e-05,
+            "alpha_max": 0.0003128507950781456,
+            "alpha_min": 1.4992085320963966e-06,
+            "class_counts": [
+              3,
+              3,
+              1608,
+              33,
+              252,
+              137,
+              3150,
+              979,
+              141,
+              530
+            ],
+            "frob_closed_form": 0.0003351369130188425,
+            "frob_dense_matrix": 0.00033513691301884264,
+            "num_steps_per_round": 270,
+            "relative_operator_diff": 1.3470453211936722,
+            "theorem_abs_error": 1.6263032587282567e-19
+          },
+          "client_02": {
+            "alpha_bar": 0.00022201320718397976,
+            "alpha_max": 0.0008845288143817243,
+            "alpha_min": 1.4801414584098005e-05,
+            "class_counts": [
+              51,
+              774,
+              3,
+              582,
+              138,
+              394,
+              543,
+              52,
+              273,
+              1
+            ],
+            "frob_closed_form": 0.0008741925566133475,
+            "frob_dense_matrix": 0.0008741925566133475,
+            "num_steps_per_round": 110,
+            "relative_operator_diff": 1.3125233519537336,
+            "theorem_abs_error": 0.0
+          },
+          "client_03": {
+            "alpha_bar": 0.00011468325217242059,
+            "alpha_max": 0.000414700954412095,
+            "alpha_min": 7.252625235487642e-06,
+            "class_counts": [
+              63,
+              700,
+              12,
+              612,
+              18,
+              508,
+              940,
+              398,
+              1026,
+              6
+            ],
+            "frob_closed_form": 0.0004107318683602161,
+            "frob_dense_matrix": 0.0004107318683602161,
+            "num_steps_per_round": 170,
+            "relative_operator_diff": 1.1938153147322712,
+            "theorem_abs_error": 0.0
+          }
+        }
+      },
+      "locked_checkpoints": {
+        "A_shared_bn": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/100_terraincognita_seed45_A_shared_bn/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "0613391c208bfef1bc354ca52102df757faf153cf3a734c7f5892430039df520",
+            "model_select_val_macro_acc": 0.6842493501465626,
+            "round_select_val_macro_acc": 0.7139647986625077,
+            "run_id": "100_terraincognita_seed45_A_shared_bn",
+            "selected_round": 81
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/108_terraincognita_seed46_A_shared_bn/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "d54c2d94974e02234564549210d4537b4587160c5791137e83e97ddb9aa595d0",
+            "model_select_val_macro_acc": 0.6840285005354692,
+            "round_select_val_macro_acc": 0.703891904281762,
+            "run_id": "108_terraincognita_seed46_A_shared_bn",
+            "selected_round": 84
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_ti_seed47_20261224/runs/001_terraincognita_seed47_A_shared_bn/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "7d8716ef532eb68031a5876533da257c67101c55b409bd298219e10dad0532b1",
+            "model_select_val_macro_acc": 0.7097793515040902,
+            "round_select_val_macro_acc": 0.7139954682759693,
+            "run_id": "001_terraincognita_seed47_A_shared_bn",
+            "selected_round": 81
+          }
+        },
+        "B_private_bn": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/101_terraincognita_seed45_B_private_bn/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "23f73b36cba7464ad0967ca219858c8213cc55ce10dc83d5ef86ee1e44921fb9",
+            "model_select_val_macro_acc": 0.7992765509751573,
+            "round_select_val_macro_acc": 0.7811189803728865,
+            "run_id": "101_terraincognita_seed45_B_private_bn",
+            "selected_round": 97
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/109_terraincognita_seed46_B_private_bn/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "e513b42c218bec2beab7a9dc1c83015ec886850be8c0c2027fe1ff6f6e6415bd",
+            "model_select_val_macro_acc": 0.7507923938237527,
+            "round_select_val_macro_acc": 0.7706617084397465,
+            "run_id": "109_terraincognita_seed46_B_private_bn",
+            "selected_round": 63
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_ti_seed47_20261224/runs/002_terraincognita_seed47_B_private_bn/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "08877c5630684643263206d2dda3bf799b03a86dfa0b55d21d03e7236c2b265a",
+            "model_select_val_macro_acc": 0.7805528530702747,
+            "round_select_val_macro_acc": 0.7610125450068483,
+            "run_id": "002_terraincognita_seed47_B_private_bn",
+            "selected_round": 85
+          }
+        },
+        "C_private_bn_mpcr": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/102_terraincognita_seed45_C_private_bn_mpcr/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "3ecf482038bb98d3817e797986a7413d72ad01e277dc3371f7393ce4a8f53bc7",
+            "model_select_val_macro_acc": 0.7860375783720732,
+            "round_select_val_macro_acc": 0.7768493511988329,
+            "run_id": "102_terraincognita_seed45_C_private_bn_mpcr",
+            "selected_round": 74
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/110_terraincognita_seed46_C_private_bn_mpcr/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "60acf96a7b3c0ae163fcf4f3f9c1c188137568a1eb6c896777a74339ad291a93",
+            "model_select_val_macro_acc": 0.764222300154356,
+            "round_select_val_macro_acc": 0.7761719802254421,
+            "run_id": "110_terraincognita_seed46_C_private_bn_mpcr",
+            "selected_round": 70
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_ti_seed47_20261224/runs/003_terraincognita_seed47_C_private_bn_mpcr/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "4dca5f257496a174de4b7205a260f4e719e4faaa2b07dfdb5df4607d75ee0cbd",
+            "model_select_val_macro_acc": 0.760649174673565,
+            "round_select_val_macro_acc": 0.766451081557688,
+            "run_id": "003_terraincognita_seed47_C_private_bn_mpcr",
+            "selected_round": 67
+          }
+        },
+        "D_fedper": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/103_terraincognita_seed45_D_fedper/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "dd86ae811df4456b79ef43f89f87b12400ac7c0aea02ceec122ef71d3706ffaf",
+            "model_select_val_macro_acc": 0.7627950736835755,
+            "round_select_val_macro_acc": 0.770315403792919,
+            "run_id": "103_terraincognita_seed45_D_fedper",
+            "selected_round": 64
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/111_terraincognita_seed46_D_fedper/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "1508f3f839ea4c2b301fb1bfdbfe9b220f29fed2d36a8c2a6497bfee8e45cf5b",
+            "model_select_val_macro_acc": 0.7892750300415805,
+            "round_select_val_macro_acc": 0.7724607051505719,
+            "run_id": "111_terraincognita_seed46_D_fedper",
+            "selected_round": 74
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_ti_seed47_20261224/runs/004_terraincognita_seed47_D_fedper/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "55c8142bd01284710f03443104258e5548eed194b43a1793f2d4b38221014d10",
+            "model_select_val_macro_acc": 0.7714499399168389,
+            "round_select_val_macro_acc": 0.7751111311497693,
+            "run_id": "004_terraincognita_seed47_D_fedper",
+            "selected_round": 69
+          }
+        },
+        "E_fedper_mpcr": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/104_terraincognita_seed45_E_fedper_mpcr/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "fa23fb58ab03fdb079324a3fde9fdac0110661cc5201331dbc8b844667120196",
+            "model_select_val_macro_acc": 0.7981310114585376,
+            "round_select_val_macro_acc": 0.7841250636647144,
+            "run_id": "104_terraincognita_seed45_E_fedper_mpcr",
+            "selected_round": 90
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/112_terraincognita_seed46_E_fedper_mpcr/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "51cb31496aedfc51fd7cc00d06c283d968e8b9450620683a7b80475d4e558ad2",
+            "model_select_val_macro_acc": 0.7837887335274095,
+            "round_select_val_macro_acc": 0.7730624928779906,
+            "run_id": "112_terraincognita_seed46_E_fedper_mpcr",
+            "selected_round": 99
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_ti_seed47_20261224/runs/005_terraincognita_seed47_E_fedper_mpcr/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "91d74de259b4a8113af16edf0583783fa8d999a1b68febec6b9c07af61b52954",
+            "model_select_val_macro_acc": 0.778712334897004,
+            "round_select_val_macro_acc": 0.7779004600474726,
+            "run_id": "005_terraincognita_seed47_E_fedper_mpcr",
+            "selected_round": 76
+          }
+        },
+        "F_ccs_uniform": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/105_terraincognita_seed45_F_ccs_uniform/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "7c8164fa0681289a97b76c8e0ed775d906cbc344097297f52ae68eec38a89c37",
+            "model_select_val_macro_acc": 0.7952057911117144,
+            "round_select_val_macro_acc": 0.7755184495861155,
+            "run_id": "105_terraincognita_seed45_F_ccs_uniform",
+            "selected_round": 90
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/113_terraincognita_seed46_F_ccs_uniform/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "76172239430c7ee05b2f77a9254f877058b4252e30c627a0b03d2a0623258c5f",
+            "model_select_val_macro_acc": 0.757530820901901,
+            "round_select_val_macro_acc": 0.7806252885599496,
+            "run_id": "113_terraincognita_seed46_F_ccs_uniform",
+            "selected_round": 58
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_ti_seed47_20261224/runs/006_terraincognita_seed47_F_ccs_uniform/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "0d053c0acb6ade92c371ca2f7c075d7cfd8c0ae14351d3e763fdfd05a7ee863e",
+            "model_select_val_macro_acc": 0.77773372098285,
+            "round_select_val_macro_acc": 0.7666988489916804,
+            "run_id": "006_terraincognita_seed47_F_ccs_uniform",
+            "selected_round": 82
+          }
+        },
+        "G_ccs_classwise": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/106_terraincognita_seed45_G_ccs_classwise/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "dd29c36b7428b863014e78430c1b090b3be73ceeae8e775de8d07d05a3e367e3",
+            "model_select_val_macro_acc": 0.7793688502747737,
+            "round_select_val_macro_acc": 0.7756086088299967,
+            "run_id": "106_terraincognita_seed45_G_ccs_classwise",
+            "selected_round": 71
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/114_terraincognita_seed46_G_ccs_classwise/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "0ed76be93a053d26fe8702bebf5ad8f390f795b0ff86cf419eb3cc2e81da16c8",
+            "model_select_val_macro_acc": 0.7618717035964423,
+            "round_select_val_macro_acc": 0.7756175804360246,
+            "run_id": "114_terraincognita_seed46_G_ccs_classwise",
+            "selected_round": 84
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_ti_seed47_20261224/runs/007_terraincognita_seed47_G_ccs_classwise/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "b05045d092712be939e27e63399979980a56f479f4d22bec3ad1f6c565b071db",
+            "model_select_val_macro_acc": 0.779558966971859,
+            "round_select_val_macro_acc": 0.7725542692219685,
+            "run_id": "007_terraincognita_seed47_G_ccs_classwise",
+            "selected_round": 81
+          }
+        },
+        "H_fedbn_fedprox": {
+          "45": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/107_terraincognita_seed45_H_fedbn_fedprox/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "107a70297a16bd091b9e3f131586d311425c5e06ed485c5d8c95d0b83882ff84",
+            "model_select_val_macro_acc": 0.7667036215816703,
+            "round_select_val_macro_acc": 0.7427484271397657,
+            "run_id": "107_terraincognita_seed45_H_fedbn_fedprox",
+            "selected_round": 98
+          },
+          "46": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_unit4090_ti_s45_46_synced/runs/115_terraincognita_seed46_H_fedbn_fedprox/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "77e52f365c1e046c75a614c4474e6709ed9f94fd13b135f05d5cba7f7df10b73",
+            "model_select_val_macro_acc": 0.7626421632954734,
+            "round_select_val_macro_acc": 0.7543231137484515,
+            "run_id": "115_terraincognita_seed46_H_fedbn_fedprox",
+            "selected_round": 100
+          },
+          "47": {
+            "checkpoint_path": "/home/cherry/下载/科研/code/forth-sci/multi_benchmark_expansion/runs/kbs_scheme2a_pers5080_ti_seed47_20261224/runs/008_terraincognita_seed47_H_fedbn_fedprox/selected_val_checkpoint.pt",
+            "checkpoint_sha256": "fe6da082fb33164a50a89e3aa0903fcdf767ae6603997c72cc6ccc32379e42ab",
+            "model_select_val_macro_acc": 0.769173630279902,
+            "round_select_val_macro_acc": 0.7535897266574381,
+            "run_id": "008_terraincognita_seed47_H_fedbn_fedprox",
+            "selected_round": 97
+          }
+        }
+      },
+      "num_classes": 10,
+      "secondary_sensitivity_selections": {
+        "b_anchor_minimax_regret": {
+          "chosen_arm": "E_fedper_mpcr",
+          "feasible_pool": [
+            "B_private_bn",
+            "E_fedper_mpcr"
+          ]
+        },
+        "unconstrained_minimax_regret": {
+          "chosen_arm": "E_fedper_mpcr",
+          "feasible_pool": [
+            "B_private_bn",
+            "C_private_bn_mpcr",
+            "D_fedper",
+            "E_fedper_mpcr",
+            "F_ccs_uniform",
+            "G_ccs_classwise",
+            "H_fedbn_fedprox"
+          ]
+        }
+      },
+      "seeds": [
+        45,
+        46,
+        47
+      ]
+    }
+  },
+  "dev_datasets_test_forbidden": [
+    "officecaltech10",
+    "pacs",
+    "domainnet10",
+    "camelyon17",
+    "fedisic2019"
+  ],
+  "locked_at_unix": 1798298062.9428623,
+  "protocol": "KBS_SCHEME_2A_PRE_TEST_LOCKED_SELECTION"
+}

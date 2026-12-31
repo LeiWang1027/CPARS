@@ -1,0 +1,58 @@
+{
+  "dataset": "terraincognita",
+  "split_seed": 2026,
+  "total_rows": 24788,
+  "unique_physical_images": 24784,
+  "unique_burst_sequences": 8242,
+  "num_domains": 4,
+  "num_classes": 10,
+  "split_counts": {
+    "train": 17341,
+    "test": 4960,
+    "val": 1245,
+    "val_select": 1242
+  },
+  "split_fractions": {
+    "train": 0.6996,
+    "test": 0.2001,
+    "val": 0.0502,
+    "val_select": 0.0501
+  },
+  "domain_split_counts": {
+    "location_100": {
+      "train": 3411,
+      "test": 977,
+      "val": 245,
+      "val_select": 246
+    },
+    "location_38": {
+      "train": 6836,
+      "test": 1952,
+      "val": 489,
+      "val_select": 490
+    },
+    "location_43": {
+      "train": 2811,
+      "test": 808,
+      "val": 203,
+      "val_select": 198
+    },
+    "location_46": {
+      "train": 4283,
+      "test": 1223,
+      "val": 308,
+      "val_select": 308
+    }
+  },
+  "domain_to_client": {
+    "location_100": "client_00",
+    "location_38": "client_01",
+    "location_43": "client_02",
+    "location_46": "client_03"
+  },
+  "content_manifest_sha256": "a9c3cd0fd4e96236b56d0c61dff22b20e8ceb19db0ef9901a0f5bfa28639d9e6",
+  "assignment_manifest_sha256": "d514ff0f483755b39ca290bcfc5673dab8026e8c53ad89fd49c2c7ff75706af6",
+  "cross_split_seq_overlap": 0,
+  "cross_split_image_id_overlap": 0,
+  "cross_split_filename_overlap": 0
+}

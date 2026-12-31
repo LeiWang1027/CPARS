@@ -1,0 +1,118 @@
+{
+  "audit_type": "CAMELYON17_PATIENT_OVERLAP_AND_PATIENT_DISJOINT_VAL_SENSITIVITY",
+  "manifest_fingerprint": "13e65939751d71e58082372c06926bf67e3500026f06823eea2937f0ec671635",
+  "test_access_allowed": false,
+  "total_slides": 50,
+  "total_unique_patients": 43,
+  "cross_split_patient_intersections_total": {
+    "train_inter_val": 4,
+    "train_inter_test": 1,
+    "val_inter_test": 1,
+    "three_way_train_val_test": 0,
+    "any_cross_split_patients": 6,
+    "affected_val_slides": 5,
+    "total_val_slides": 10,
+    "affected_val_patches": 1305,
+    "total_val_patches": 3000,
+    "remaining_patient_disjoint_val_patches": 1695
+  },
+  "per_hospital_breakdown": {
+    "hospital_0": {
+      "unique_patients_total": 7,
+      "train_patients": 6,
+      "val_patients": 1,
+      "test_patients": 2,
+      "train_inter_val_patients": 1,
+      "train_inter_test_patients": 1,
+      "val_inter_test_patients": 0,
+      "three_way_patients": 0,
+      "affected_val_slides": 2,
+      "affected_val_patches": 600,
+      "patient_disjoint_val_patches": 0,
+      "patient_disjoint_val_normal_tumor": [0, 0]
+    },
+    "hospital_1": {
+      "unique_patients_total": 8,
+      "train_patients": 6,
+      "val_patients": 2,
+      "test_patients": 2,
+      "train_inter_val_patients": 1,
+      "train_inter_test_patients": 0,
+      "val_inter_test_patients": 1,
+      "three_way_patients": 0,
+      "affected_val_slides": 1,
+      "affected_val_patches": 331,
+      "patient_disjoint_val_patches": 269,
+      "patient_disjoint_val_normal_tumor": [252, 17]
+    },
+    "hospital_2": {
+      "unique_patients_total": 9,
+      "train_patients": 6,
+      "val_patients": 2,
+      "test_patients": 2,
+      "train_inter_val_patients": 1,
+      "train_inter_test_patients": 0,
+      "val_inter_test_patients": 0,
+      "three_way_patients": 0,
+      "affected_val_slides": 1,
+      "affected_val_patches": 202,
+      "patient_disjoint_val_patches": 398,
+      "patient_disjoint_val_normal_tumor": [140, 258]
+    },
+    "hospital_3": {
+      "unique_patients_total": 10,
+      "train_patients": 6,
+      "val_patients": 2,
+      "test_patients": 2,
+      "train_inter_val_patients": 0,
+      "train_inter_test_patients": 0,
+      "val_inter_test_patients": 0,
+      "three_way_patients": 0,
+      "affected_val_slides": 0,
+      "affected_val_patches": 0,
+      "patient_disjoint_val_patches": 600,
+      "patient_disjoint_val_normal_tumor": [300, 300]
+    },
+    "hospital_4": {
+      "unique_patients_total": 9,
+      "train_patients": 6,
+      "val_patients": 2,
+      "test_patients": 2,
+      "train_inter_val_patients": 1,
+      "train_inter_test_patients": 0,
+      "val_inter_test_patients": 0,
+      "three_way_patients": 0,
+      "affected_val_slides": 1,
+      "affected_val_patches": 172,
+      "patient_disjoint_val_patches": 428,
+      "patient_disjoint_val_normal_tumor": [134, 294]
+    }
+  },
+  "patient_disjoint_val_sensitivity_hospitals_1_to_4": {
+    "note": "Evaluated on locked Best checkpoints (conditional on original round selection; zero test access; hospital_0 excluded because 0/600 val patches are patient-disjoint from train).",
+    "seeds": [45, 46, 47],
+    "SBN_macro_mean_sd": [88.25, 1.16],
+    "SBN_macro_by_seed": [88.88, 88.96, 86.90],
+    "SBN_LocalStat_macro_mean_sd": [95.71, 0.14],
+    "SBN_LocalStat_macro_by_seed": [95.69, 95.87, 95.58],
+    "PBN_macro_mean_sd": [96.10, 0.31],
+    "PBN_macro_by_seed": [95.86, 95.98, 96.45],
+    "SBN_bal_acc_mean_sd": [79.27, 1.34],
+    "SBN_LocalStat_bal_acc_mean_sd": [84.95, 0.06],
+    "PBN_bal_acc_mean_sd": [85.48, 0.31],
+    "contrasts_pp": {
+      "PBN_minus_SBN_macro": {"mean": 7.85, "sd": 1.47, "by_seed": [6.99, 7.01, 9.55]},
+      "SBN_LocalStat_minus_SBN_macro": {"mean": 7.47, "sd": 1.05, "by_seed": [6.82, 6.90, 8.68]},
+      "PBN_minus_SBN_LocalStat_macro": {"mean": 0.39, "sd": 0.43, "by_seed": [0.17, 0.11, 0.88]},
+      "PBN_minus_SBN_bal_acc": {"mean": 6.21, "sd": 1.64, "by_seed": [4.55, 6.26, 7.83]},
+      "SBN_LocalStat_minus_SBN_bal_acc": {"mean": 5.68, "sd": 1.28, "by_seed": [4.34, 5.80, 6.89]},
+      "PBN_minus_SBN_LocalStat_bal_acc": {"mean": 0.53, "sd": 0.37, "by_seed": [0.20, 0.46, 0.93]}
+    },
+    "per_hospital_3seed_mean_macro_diffs_pp": {
+      "hospital_1": {"PBN_minus_SBN": 2.23, "LocalStat_minus_SBN": 1.49, "PBN_minus_LocalStat": 0.74},
+      "hospital_2": {"PBN_minus_SBN": 20.35, "LocalStat_minus_SBN": 19.60, "PBN_minus_LocalStat": 0.75},
+      "hospital_3": {"PBN_minus_SBN": 8.28, "LocalStat_minus_SBN": 8.00, "PBN_minus_LocalStat": 0.28},
+      "hospital_4": {"PBN_minus_SBN": 0.55, "LocalStat_minus_SBN": 0.78, "PBN_minus_LocalStat": -0.23}
+    }
+  }
+}

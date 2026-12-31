@@ -1,0 +1,63 @@
+{
+  "dataset": "nicopp",
+  "split_seed": 2026,
+  "total_rows": 88866,
+  "num_domains": 6,
+  "num_classes": 60,
+  "split_counts": {
+    "test": 17775,
+    "val": 4448,
+    "val_select": 4448,
+    "train": 62195
+  },
+  "domain_split_counts": {
+    "autumn": {
+      "test": 1819,
+      "val": 456,
+      "val_select": 456,
+      "train": 6363
+    },
+    "dim": {
+      "test": 2498,
+      "val": 626,
+      "val_select": 626,
+      "train": 8739
+    },
+    "grass": {
+      "test": 4066,
+      "val": 1017,
+      "val_select": 1017,
+      "train": 14227
+    },
+    "outdoor": {
+      "test": 3338,
+      "val": 834,
+      "val_select": 834,
+      "train": 11684
+    },
+    "rock": {
+      "test": 2213,
+      "val": 551,
+      "val_select": 551,
+      "train": 7749
+    },
+    "water": {
+      "test": 3841,
+      "val": 964,
+      "val_select": 964,
+      "train": 13433
+    }
+  },
+  "domain_to_client": {
+    "autumn": "client_00",
+    "dim": "client_01",
+    "grass": "client_02",
+    "outdoor": "client_03",
+    "rock": "client_04",
+    "water": "client_05"
+  },
+  "content_manifest_sha256": "65ecb218dc8cbda8d1dee5663afc57714fc733fb2ecadba5d172e5ad6cf1f4bb",
+  "assignment_manifest_sha256": "15443828efb9cee7e3b0419a7588265cb85100aa3611ab335568dd3227764494",
+  "cross_split_path_overlap": 0,
+  "official_test_boundary_preserved": true
+}

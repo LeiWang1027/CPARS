@@ -1,0 +1,7 @@
+# Preserve exact byte-for-byte SHA-256 digests of frozen experimental ledgers on all OSes
+artifacts_scheme2a_213runs/*.json -text
+artifacts_scheme2a_213runs/*.sha256 -text
+replication_code/split_audits/*.json -text
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf

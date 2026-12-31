@@ -1,0 +1,50 @@
+{
+  "blind_confirmatory_benchmark": true,
+  "class_to_index": {
+    "normal": 0,
+    "tumor": 1
+  },
+  "counts": {
+    "hospital_0|normal|test": 300,
+    "hospital_0|normal|train": 900,
+    "hospital_0|normal|val": 300,
+    "hospital_0|tumor|test": 300,
+    "hospital_0|tumor|train": 900,
+    "hospital_0|tumor|val": 300,
+    "hospital_1|normal|test": 300,
+    "hospital_1|normal|train": 900,
+    "hospital_1|normal|val": 409,
+    "hospital_1|tumor|test": 300,
+    "hospital_1|tumor|train": 900,
+    "hospital_1|tumor|val": 191,
+    "hospital_2|normal|test": 300,
+    "hospital_2|normal|train": 900,
+    "hospital_2|normal|val": 300,
+    "hospital_2|tumor|test": 300,
+    "hospital_2|tumor|train": 900,
+    "hospital_2|tumor|val": 300,
+    "hospital_3|normal|test": 300,
+    "hospital_3|normal|train": 900,
+    "hospital_3|normal|val": 300,
+    "hospital_3|tumor|test": 300,
+    "hospital_3|tumor|train": 900,
+    "hospital_3|tumor|val": 300,
+    "hospital_4|normal|test": 300,
+    "hospital_4|normal|train": 900,
+    "hospital_4|normal|val": 300,
+    "hospital_4|tumor|test": 300,
+    "hospital_4|tumor|train": 900,
+    "hospital_4|tumor|val": 300
+  },
+  "domains": [
+    "hospital_0",
+    "hospital_1",
+    "hospital_2",
+    "hospital_3",
+    "hospital_4"
+  ],
+  "fingerprint": "13e65939751d71e58082372c06926bf67e3500026f06823eea2937f0ec671635",
+  "record_count": 15000,
+  "split_seed": 2026,
+  "test_split_previously_accessed": false
+}

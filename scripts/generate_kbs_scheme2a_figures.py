@@ -180,7 +180,7 @@ def build_fig2_localization(runs: list[dict], out_dir: Path) -> None:
     ax.set_ylim(-6.9, 14.5)
     ax.set_xlabel("Benchmark (Training Label-Prior Skew JS, bits)")
     ax.set_ylabel("Best-Round Gain: PBN $-$ SBN (pp)")
-    ax.set_title("(a) Best-Round Local vs. Shared BN (Mean $\\pm$ SD; Helps 7/7 Sets)", fontweight="bold")
+    ax.set_title("(a) Local vs. Shared BN (Best Validation; Helps 7/7 Sets)", fontweight="bold")
     ax.grid(axis="y", zorder=1)
     ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.95, fontsize=6.6)
     ax.annotate(
@@ -270,7 +270,7 @@ def build_fig2_localization(runs: list[dict], out_dir: Path) -> None:
                 arrowprops={"arrowstyle": "->", "color": OI_GRAY, "lw": 0.75})
     ax.set_xlabel("Nominal Per-Class Training Images: $N_k / C$ (log scale)")
     ax.set_ylabel("Private $-$ Shared Head (FedPer $-$ PBN, pp)")
-    ax.set_title("(b) Switch 4: Per-Site Contrast & High-Leverage Sensitivity", fontweight="bold")
+    ax.set_title("(b) Private vs. Shared Classifier Across Individual Sites", fontweight="bold")
     ax.grid(True, which="major", zorder=1)
     ax.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.95, ncol=3, fontsize=6.0, columnspacing=0.55, handletextpad=0.25)
 
@@ -322,7 +322,7 @@ def build_fig2_localization(runs: list[dict], out_dir: Path) -> None:
     ax.set_ylim(-3.8, 5.75)
     ax.set_xlabel("Tier-1 Benchmark & Random-Effects Meta-Analysis")
     ax.set_ylabel("Module Effect on Last-20 Acc (pp)")
-    ax.set_title("(c) Switches 2\u20134 Flip Sign by Task (No Universal Winner)", fontweight="bold")
+    ax.set_title("(c) Additional Modules Reverse Direction Across Tasks", fontweight="bold")
     ax.grid(axis="y", zorder=1)
     ax.legend(loc="upper right", bbox_to_anchor=(0.79, 0.99), frameon=True, facecolor="white", framealpha=0.95, fontsize=6.25)
 

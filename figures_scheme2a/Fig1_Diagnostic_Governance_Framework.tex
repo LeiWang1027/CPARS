@@ -67,7 +67,7 @@
 % Column (a): [0.00, 4.72]
 \draw[card] (0.00, 0.00) rectangle (4.72, 9.52);
 \filldraw[rounded corners=3pt, fill=navyHdr, draw=navyHdr] (0.00, 9.60) rectangle (4.72, 10.18);
-\node[text=white, font=\fHdr] at (2.36, 9.89) {(a) Cross-Silo FL \& Data Lock};
+\node[text=white, font=\fHdr] at (2.36, 9.89) {(a) Cross-Silo Setup \& Two-Tier Splits};
 
 % Header Story Arrow (a) -> (b)
 \draw[->, line width=1.5pt, color=navyHdr] (4.75, 9.89) -- (5.05, 9.89);
@@ -75,7 +75,7 @@
 % Column (b): [5.08, 14.46]
 \draw[card] (5.08, 0.00) rectangle (14.46, 9.52);
 \filldraw[rounded corners=3pt, fill=navyHdr, draw=navyHdr] (5.08, 9.60) rectangle (14.46, 10.18);
-\node[text=white, font=\fHdr] at (9.77, 9.89) {(b) Question 1: Where Should Private Parameters Live? (Audit)};
+\node[text=white, font=\fHdr] at (9.77, 9.89) {(b) Controlled Component \& Retraining Design (RQ1--RQ3)};
 
 % Header Story Arrow (b) -> (c)
 \draw[->, line width=1.5pt, color=navyHdr] (14.49, 9.89) -- (14.79, 9.89);
@@ -83,7 +83,7 @@
 % Column (c): [14.82, 19.54]
 \draw[card] (14.82, 0.00) rectangle (19.54, 9.52);
 \filldraw[rounded corners=3pt, fill=navyHdr, draw=navyHdr] (14.82, 9.60) rectangle (19.54, 10.18);
-\node[text=white, font=\fHdr] at (17.18, 9.89) {(c) Question 2: Model Choice};
+\node[text=white, font=\fHdr] at (17.18, 9.89) {(c) Cross-Site Selection \& Test (RQ4)};
 
 % ============================================================================
 % COLUMN (a): CROSS-SILO TOPOLOGY + TWO-TIER ANTI-LEAKAGE DATA ISOLATION
@@ -245,7 +245,7 @@
 % --- Block B2: Visual 11-Model Switchboard ---
 \draw[subcard] (5.20, 2.38) rectangle (14.34, 5.26);
 \node[font=\fSec, text=slateDark] at (9.77, 4.98)
-  {11 Controlled Models Built by Toggling Switches 1--4 (Same FedAvg Loop)};
+  {11 Controlled Configurations Varying Components 1--4 (Same FedAvg Loop)};
 
 % Group 1: Global Anchor
 \draw[rounded corners=2pt, fill=slateLight!55!white, draw=slateMid, line width=0.55pt]
